@@ -2,6 +2,7 @@
 // Chrome: --headless --remote-debugging-port=9222 --user-data-dir=/tmp/byalexa-qa
 // Run: node scripts/browser-qa.mjs http://localhost:4322
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { inspectWrapping } from "./wrapping-audit.mjs";
 const base = process.argv[2] || "http://localhost:4322";
 const out = "/private/tmp/byalexa-qa";
 const axeSource = process.argv[3]
@@ -46,6 +47,7 @@ async function evaluate(expression) {
     expression,
     awaitPromise: true,
     returnByValue: true,
+    userGesture: true,
   });
   if (result.exceptionDetails)
     throw new Error(JSON.stringify(result.exceptionDetails));
@@ -81,6 +83,18 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     const checks = await evaluate(
       `({title:document.title,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,missingImages:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1||r.left<-1}).map(e=>e.tagName+'.'+e.className).slice(0,12),fonts:document.fonts.check('16px "DM Sans"')&&document.fonts.check('16px "Instrument Serif"')})`,
     );
+    checks.typography = await evaluate(`(${inspectWrapping.toString()})()`);
+    checks.contact = await evaluate(
+      `(() => { const a=document.querySelector('a[href^="mailto:"][href*="subject="]'); if(!a)return false;const u=new URL(a.href);return u.pathname==='hello.byalexa@gmail.com' && u.searchParams.get('subject')==='Let’s talk about my product' && u.searchParams.get('body').includes('Goals and preferred timing:');})()`,
+    );
+    if (route !== "/") {
+      checks.reports = await evaluate(
+        `Promise.all([...document.querySelectorAll('.report-image-link,.case-cover-link')].map(async a=>{const r=await fetch(a.href);const action=a.querySelector('.report-preview-action') || a.querySelector(':scope > span');return {status:r.status,type:r.headers.get('content-type'),actionVisible:!!action&&getComputedStyle(action).display!=='none',touchHeight:action?.getBoundingClientRect().height};}))`,
+      );
+      checks.pdf = await evaluate(
+        `(async()=>{const preview=document.querySelector('.case-actions a[target="_blank"]');const download=document.querySelector('.case-actions a[download]');const r=await fetch(download.href);const bytes=new Uint8Array(await r.arrayBuffer());return {status:r.status,valid:String.fromCharCode(...bytes.slice(0,5))==='%PDF-',sameReport:preview.href===download.href,previewLabel:preview.textContent.trim(),downloadLabel:download.textContent.trim()};})()`,
+      );
+    }
     if (width === 390 && route === "/") {
       await evaluate(`document.querySelector('.menu-toggle').click()`);
       checks.menuOpen = await evaluate(
@@ -115,6 +129,8 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     }
     results.push({ name, ...checks });
     if ([1440, 768, 390].includes(width)) {
+      await evaluate(`scrollTo({top:0,behavior:'instant'})`);
+      await pause(120);
       const { cssContentSize } = await send("Page.getLayoutMetrics");
       const screenshot = await send("Page.captureScreenshot", {
         format: "png",
@@ -125,6 +141,34 @@ for (const width of [1440, 1024, 768, 390, 320]) {
         `${out}/${name}-${width}.png`,
         Buffer.from(screenshot.data, "base64"),
       );
+    }
+    if (route !== "/" && width === 1440) {
+      await evaluate(
+        `document.querySelector('.case-actions a[target="_blank"]').click()`,
+      );
+      await pause(600);
+      const { targetInfos } = await send("Target.getTargets");
+      const pdfTarget = targetInfos.find(
+        (t) =>
+          t.type === "page" &&
+          t.url.includes("/portfolio/") &&
+          t.url.endsWith(".pdf"),
+      );
+      checks.previewOpensTab = !!pdfTarget;
+      results.at(-1).previewOpensTab = checks.previewOpensTab;
+      if (pdfTarget)
+        await send("Target.closeTarget", { targetId: pdfTarget.targetId });
+      const href = await evaluate(
+        `document.querySelector('.report-image-link').href`,
+      );
+      await evaluate(
+        `document.querySelector('.report-image-link img').click()`,
+      );
+      await pause(500);
+      checks.previewImageClick = await evaluate(
+        `location.href===${JSON.stringify(href)} && !!document.querySelector('img')?.naturalWidth`,
+      );
+      results.at(-1).previewImageClick = checks.previewImageClick;
     }
   }
 }
@@ -162,7 +206,22 @@ console.log(
 ws.close();
 if (
   results.some(
-    (r) => r.scrollWidth > r.width || r.h1 !== 1 || r.missingImages.length,
+    (r) =>
+      r.scrollWidth > r.width ||
+      r.h1 !== 1 ||
+      r.missingImages.length ||
+      r.typography.stranded.length ||
+      r.typography.overflowing.length ||
+      !r.contact ||
+      (r.pdf && (!r.pdf.valid || !r.pdf.sameReport)) ||
+      r.reports?.some(
+        (report) =>
+          report.status !== 200 ||
+          !report.actionVisible ||
+          report.touchHeight < 44,
+      ) ||
+      r.previewOpensTab === false ||
+      r.previewImageClick === false,
   ) ||
   accessibility.some((a) => a.violations.length) ||
   errors.length ||

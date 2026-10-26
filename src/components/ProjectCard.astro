@@ -1,4 +1,5 @@
 ---
+import Copy from "./Copy.astro";
 import Icon from "./Icon.astro";
 import type { Project } from "../data/projects";
 interface Props {
@@ -60,19 +61,19 @@ const { project: p } = Astro.props;
     </div>
     <div class="project-description">
       <p class="eyebrow">{p.discipline}</p>
-      <h3>
+      <Copy as="h3">
         {p.name}
         <span>
           <Icon name="diagonal" />
         </span>
-      </h3>
-      <p>{p.short}</p>
+      </Copy>
+      <Copy>{p.short}</Copy>
       <ul class="project-highlights" aria-label="Review highlights">
         {p.summaryPoints.map((point) => (
-          <li>
+          <Copy as="li">
             <Icon name="check" />
             {point}
-          </li>
+          </Copy>
         ))}
       </ul>
       <span class="text-link">

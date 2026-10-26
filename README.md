@@ -83,7 +83,9 @@ Reviewed in installed headless Chrome at widths 320, 390, 768, 1024, and 1440 pi
 
 Brand assets can be regenerated with `python3 scripts/generate-brand-assets.py`, which reads the name from configuration and the colors from CSS. This optional local authoring script uses Pillow and fontTools; neither is a project or runtime dependency.
 
-The optional dependency-free `scripts/browser-qa.mjs` connects to an already-running isolated Chrome DevTools session on port 9222. It writes review screenshots and results to `/private/tmp/byalexa-qa`; it is not part of the website or build.
+Prose and selected headings use `src/components/Copy.astro` to keep a single-letter article or pronoun with its following lexical word at build time. Each pair is bounded in length; no browser JavaScript is added. The hero headline, review illustration, URLs, and metadata are excluded. Body text also uses `text-wrap: pretty` as a progressive enhancement.
+
+The optional dependency-free `scripts/browser-qa.mjs` connects to an already-running isolated Chrome DevTools session on port 9222. It writes review screenshots and results to `/private/tmp/byalexa-qa`; it is not part of the website or build. It includes `scripts/wrapping-audit.mjs` to measure actual single-letter line endings and text overflow, checks native report-image navigation and separate PDF preview/download actions, and inspects the unchanged email draft template without launching an email app.
 
 Browser QA is Chromium-based, not a physical-device or Safari/Firefox test. Real inquiry delivery and hosted production behavior require the final deployment; no email has been sent or external account created.
 

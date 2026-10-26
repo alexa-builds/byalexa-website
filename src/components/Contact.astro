@@ -1,4 +1,5 @@
 ---
+import Copy from "./Copy.astro";
 import { site, emailHref } from "../config";
 import Button from "./Button.astro";
 ---
@@ -9,43 +10,47 @@ import Button from "./Button.astro";
       <p class="eyebrow">
         <span class="section-number">06</span>Let’s talk about your product
       </p>
-      <h2>
+      <Copy as="h2">
         Let’s make your
         <br />
         product <em>better.</em>
-      </h2>
-      <p class="contact-intro">
+      </Copy>
+      <Copy class="contact-intro">
         Have a feature to test, a workflow to review, or a product problem to
         make sense of? Start with a few lines by email.
-      </p>
+      </Copy>
       <Button href={emailHref} variant="light" icon="diagonal">
         Tell me about your project
       </Button>
-      <p class="contact-email">
+      <Copy class="contact-email">
         <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
+      </Copy>
     </div>
     <div class="contact-note" data-reveal>
       <span class="note-mark" aria-hidden="true">
         ↳
       </span>
-      <h3>
+      <Copy as="h3">
         A little context
         <br />
         is a great start.
-      </h3>
+      </Copy>
       <ul>
-        <li>A link to your digital product, or a short description.</li>
-        <li>The feature, workflow, or problem you want reviewed.</li>
-        <li>Your goals and preferred timing.</li>
+        <Copy as="li">
+          A link to your digital product, or a short description.
+        </Copy>
+        <Copy as="li">
+          The feature, workflow, or problem you want reviewed.
+        </Copy>
+        <Copy as="li">Your goals and preferred timing.</Copy>
       </ul>
-      <p>
+      <Copy>
         I’ll get back to you by email. We can agree the scope, deliverables, and
         next steps in writing, without unnecessary meetings.
-      </p>
+      </Copy>
       <div class="contact-signature">
         <span>{site.name}</span>
-        <p>{site.role}</p>
+        <Copy>{site.role}</Copy>
       </div>
     </div>
   </div>

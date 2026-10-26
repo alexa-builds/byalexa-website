@@ -1626,11 +1626,11 @@ button {
   box-shadow: 0 15px 35px #29203820;
 }
 
-.case-report-pair img:first-child {
+.case-report-pair > a:first-child {
   transform: rotate(-3deg);
 }
 
-.case-report-pair img:last-child {
+.case-report-pair > a:last-child {
   transform: rotate(3deg);
 }
 
@@ -1734,24 +1734,55 @@ button {
   padding: 24px;
 
   border-radius: 8px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .report-image-link img {
   width: 100%;
   height: auto;
+  cursor: zoom-in;
 }
 
 .report-image-link > span {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 15px;
   font-size: 15px;
-  margin-top: 14px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
 }
 
 .report-image-link:hover > span {
   color: var(--accent);
+}
+
+.report-image-link:hover,
+.report-image-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.report-page-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.report-preview-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .visual-gallery figcaption {
@@ -3857,4 +3888,105 @@ button {
   .service-deliverable {
     min-height: 0;
   }
+}
+
+/* Final polish: retain the approved palette, structure, and type families. */
+.site-header .brand > span {
+  font-size: 39px;
+}
+
+#services {
+  position: relative;
+  isolation: isolate;
+}
+
+#services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  box-shadow: 0 0 0 100vmax var(--white);
+  clip-path: inset(0 -100vmax);
+  z-index: -1;
+  pointer-events: none;
+}
+
+:where(p, li, dd, figcaption) {
+  text-wrap: pretty;
+}
+
+:where(h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.contact-section .button-light {
+  min-height: 60px;
+  padding: 19px 25px;
+  gap: 35px;
+  font-size: 16px;
+  font-weight: 550;
+  margin-top: 34px;
+}
+
+.case-actions .button-secondary {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.case-actions .button-secondary:hover {
+  background: var(--accent-light);
+}
+
+@media (max-width: 760px) {
+  .site-header .brand > span {
+    font-size: 35px;
+  }
+  .report-preview-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .report-preview-action {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .contact-section .button-light {
+    padding-inline: 21px;
+    gap: 25px;
+    max-width: 100%;
+    font-size: 15px;
+  }
+}
+
+.case-cover-link {
+  display: block;
+}
+
+.case-cover-link img {
+  cursor: zoom-in;
+}
+
+.case-cover-link > span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  transition: background 0.2s;
+}
+
+.case-banner-nike .case-cover-link > span {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--accent);
+}
+
+.case-cover-link:hover > span,
+.case-cover-link:focus-visible > span {
+  background: var(--accent-light);
+  color: var(--ink);
 }

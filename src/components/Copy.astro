@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"p"> & {
+  as?: "p" | "h1" | "h2" | "h3" | "h4" | "li" | "dd" | "figcaption";
+};
+
+const { as: Tag = "p", ...attributes } = Astro.props;
+const content = (await Astro.slots.render("default")) || "";
+
+// Opt-in prose only: join an article/pronoun with one following lexical word.
+// Attributes, URLs, labels, and existing nonbreaking spaces stay untouched.
+// Each joined pair is capped at 24 characters; words never form long chains.
+const formatted = content.replace(
+  /(^|>)([^<]+)(?=<|$)/g,
+  (_, boundary, text) =>
+    boundary +
+    text.replace(
+      /\b([aAI])([ \t\r\n]+)([\p{L}][\p{L}’'-]{1,21})(?![\p{L}\p{N}’'-])/gu,
+      (_: string, word: string, _space: string, next: string) =>
+        `${word}\u00a0${next}`,
+    ),
+);
+---
+
+<Tag {...attributes} set:html={formatted} />

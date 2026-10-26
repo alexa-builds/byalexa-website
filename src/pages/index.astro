@@ -1,4 +1,5 @@
 ---
+import Copy from "../components/Copy.astro";
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
@@ -27,11 +28,11 @@ import { projects } from "../data/projects";
           what’s next.
         </em>
       </h1>
-      <p class="hero-description">
+      <Copy class="hero-description">
         I help digital product teams find functional issues, understand user
         friction, and turn findings into practical recommendations and
         developer-ready requirements.
-      </p>
+      </Copy>
       <div class="hero-actions">
         <Button href="#contact" icon="diagonal">
           Discuss a project
@@ -131,16 +132,16 @@ import { projects } from "../data/projects";
   </section>
   <div class="audience-strip">
     <div class="container">
-      <p>
+      <Copy>
         For teams building
         <br />
         <strong>something worth improving.</strong>
-      </p>
+      </Copy>
       <ul>
-        <li>SaaS & startups</li>
-        <li>Software agencies</li>
-        <li>Product teams</li>
-        <li>E-commerce</li>
+        <Copy as="li">SaaS & startups</Copy>
+        <Copy as="li">Software agencies</Copy>
+        <Copy as="li">Product teams</Copy>
+        <Copy as="li">E-commerce</Copy>
       </ul>
     </div>
   </div>
@@ -189,50 +190,50 @@ import { projects } from "../data/projects";
     <div class="engagement-section" data-reveal>
       <div class="engagement-intro">
         <p class="eyebrow">Ways to work together</p>
-        <h3>
+        <Copy as="h3">
           Start with the part
           <br />
           that matters most.
-        </h3>
-        <p>
+        </Copy>
+        <Copy>
           We agree the scope and deliverables before work begins. The review
           fits your product and the decision in front of you.
-        </p>
+        </Copy>
         <a class="text-link" href="#contact">
           Discuss the right scope <Icon />
         </a>
       </div>
       <ol class="engagement-options">
-        <li>
+        <Copy as="li">
           <span>01</span>
           <div>
-            <h4>One feature or workflow</h4>
-            <p>
+            <Copy as="h4">One feature or workflow</Copy>
+            <Copy>
               A focused review of a specific interaction, release, or area of
               concern.
-            </p>
+            </Copy>
           </div>
-        </li>
-        <li>
+        </Copy>
+        <Copy as="li">
           <span>02</span>
           <div>
-            <h4>A selected user journey</h4>
-            <p>
+            <Copy as="h4">A selected user journey</Copy>
+            <Copy>
               Follow a task from start to finish to examine its behavior,
               clarity, and points of friction.
-            </p>
+            </Copy>
           </div>
-        </li>
-        <li>
+        </Copy>
+        <Copy as="li">
           <span>03</span>
           <div>
-            <h4>A broader product review</h4>
-            <p>
+            <Copy as="h4">A broader product review</Copy>
+            <Copy>
               Combine functional QA and improvement opportunities across an
               agreed set of product areas.
-            </p>
+            </Copy>
           </div>
-        </li>
+        </Copy>
       </ol>
     </div>
   </section>
@@ -249,7 +250,7 @@ import { projects } from "../data/projects";
           <ProjectCard project={project} />
         ))}
       </div>
-      <p class="portfolio-disclosure">
+      <Copy class="portfolio-disclosure">
         <span class="disclosure-mark" aria-hidden="true">
           ↳
         </span>{" "}
@@ -257,7 +258,7 @@ import { projects } from "../data/projects";
         commissioned, endorsed, or paid for this work. Proposed features are
         concepts; no implementation results or measured improvements are
         claimed.
-      </p>
+      </Copy>
     </div>
   </section>
   <section class="judgment-section section">
@@ -266,7 +267,7 @@ import { projects } from "../data/projects";
         <p class="eyebrow">
           <span class="section-number">03</span>The value of perspective
         </p>
-        <h2>
+        <Copy as="h2">
           Automated checks
           <br />
           find issues.
@@ -276,7 +277,7 @@ import { projects } from "../data/projects";
             <br />
             adds context.
           </em>
-        </h2>
+        </Copy>
       </div>
       <div class="judgment-copy" data-reveal>
         <div class="perspective-symbol" aria-hidden="true">
@@ -284,22 +285,22 @@ import { projects } from "../data/projects";
           <span></span>
           <i></i>
         </div>
-        <p class="large-copy">
+        <Copy class="large-copy">
           Good tools help you build.
           <br />
           An independent perspective helps you decide.
-        </p>
-        <p>
+        </Copy>
+        <Copy>
           AI and automation are useful parts of product development. A
           thoughtful review complements them by looking at the journey as a
           user, questioning assumptions beyond the original requirements, and
           weighing findings against product priorities.
-        </p>
-        <p>
+        </Copy>
+        <Copy>
           My Product Ownership and Business Analysis background connects those
           observations to practical decisions and developer-ready
           recommendations.
-        </p>
+        </Copy>
         <div class="judgment-equation">
           <span>Testing</span>
           <span aria-hidden="true">+</span>
@@ -321,69 +322,69 @@ import { projects } from "../data/projects";
           <Icon name="diagonal" />
         </div>
         <ol>
-          <li>
+          <Copy as="li">
             <span class="map-node" aria-hidden="true"></span>
             <div>
               <span class="eyebrow">Business context</span>
-              <p>Understand what matters.</p>
+              <Copy>Understand what matters.</Copy>
             </div>
-          </li>
-          <li>
+          </Copy>
+          <Copy as="li">
             <span class="map-node" aria-hidden="true"></span>
             <div>
               <span class="eyebrow">Product experience</span>
-              <p>See where the friction is.</p>
+              <Copy>See where the friction is.</Copy>
             </div>
-          </li>
-          <li>
+          </Copy>
+          <Copy as="li">
             <span class="map-node" aria-hidden="true">
               <Icon name="check" />
             </span>
             <div>
               <span class="eyebrow">Development clarity</span>
-              <p>Define what happens next.</p>
+              <Copy>Define what happens next.</Copy>
             </div>
-          </li>
+          </Copy>
         </ol>
-        <p class="map-caption">
+        <Copy class="map-caption">
           A direct connection from business needs to actionable requirements.
-        </p>
+        </Copy>
       </div>
       <p class="about-name">
         Alexa<span>Independent Product & QA Specialist</span>
       </p>
     </div>
     <div class="about-copy" data-reveal>
-      <h2>
+      <Copy as="h2">
         A product mindset.
         <br />
         <em>An eye for the detail.</em>
-      </h2>
-      <p class="large-copy">
+      </Copy>
+      <Copy class="large-copy">
         I’m Alexa. I connect business context, product detail, and clear
         development requirements.
-      </p>
-      <p>
+      </Copy>
+      <Copy>
         My background includes big data analysis and consulting at{" "}
         <strong>McKinsey</strong>, and Product Ownership, business development,
         digital product development, and team leadership at{" "}
         <strong>Bosch</strong>, alongside earlier professional experience at{" "}
         <strong>Amazon</strong>.
-      </p>
-      <p>
+      </Copy>
+      <Copy>
         Working with stakeholders and cross-functional teams in Agile
         environments has taught me to connect business needs with development
         execution. For your team, that means findings with context, priorities
         you can discuss, and requirements you can act on.
-      </p>
-      <p class="education-copy">
+      </Copy>
+      <Copy class="education-copy">
         I studied Finance & Accounting at Warsaw School of Economics and hold a
         Master’s in Management from NOVA School of Business & Economics.
-      </p>
-      <p class="experience-disclosure">
+      </Copy>
+      <Copy class="experience-disclosure">
         Company names refer to prior professional experience, not clients or
         endorsements of this independent service.
-      </p>
+      </Copy>
       <div class="experience-tags">
         <span>Product Ownership</span>
         <span>Business Analysis</span>
@@ -403,45 +404,45 @@ import { projects } from "../data/projects";
         text="Focused work, clear communication, and no unnecessary meetings. Projects can run asynchronously through written updates."
       />
       <ol class="process-grid">
-        <li data-reveal>
+        <Copy as="li" data-reveal>
           <span class="process-number">01</span>
-          <h3>Define the scope.</h3>
-          <p>
+          <Copy as="h3">Define the scope.</Copy>
+          <Copy>
             Agree the product area, priority journeys, access, and what a useful
             deliverable looks like.
-          </p>
-        </li>
-        <li data-reveal>
+          </Copy>
+        </Copy>
+        <Copy as="li" data-reveal>
           <span class="process-number">02</span>
-          <h3>Review & test.</h3>
-          <p>
+          <Copy as="h3">Review & test.</Copy>
+          <Copy>
             Explore the agreed experience, test its behavior, and capture the
             evidence behind each finding.
-          </p>
-        </li>
-        <li data-reveal>
+          </Copy>
+        </Copy>
+        <Copy as="li" data-reveal>
           <span class="process-number">03</span>
-          <h3>Make sense of it.</h3>
-          <p>
+          <Copy as="h3">Make sense of it.</Copy>
+          <Copy>
             Document user impact, assess severity, and separate functional
             defects from improvement ideas.
-          </p>
-        </li>
-        <li data-reveal>
+          </Copy>
+        </Copy>
+        <Copy as="li" data-reveal>
           <span class="process-number">04</span>
-          <h3>Give you next steps.</h3>
-          <p>
+          <Copy as="h3">Give you next steps.</Copy>
+          <Copy>
             Deliver an actionable report with prioritized recommendations and
             agreed development requirements.
-          </p>
-        </li>
+          </Copy>
+        </Copy>
       </ol>
       <div class="process-bottom">
         <span class="accent-dot" aria-hidden="true"></span>
-        <p>
+        <Copy>
           One independent specialist. A direct line from your brief to your
           findings.
-        </p>
+        </Copy>
         <a class="text-link" href="#contact">
           Start a conversation <Icon />
         </a>

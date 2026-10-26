@@ -5,11 +5,27 @@ interface Props {
   variant?: "primary" | "secondary" | "text" | "light";
   icon?: "arrow" | "diagonal" | "download";
   download?: boolean;
+  target?: "_blank";
+  label?: string;
 }
-const { href, variant = "primary", icon = "arrow", download } = Astro.props;
+const {
+  href,
+  variant = "primary",
+  icon = "arrow",
+  download,
+  target,
+  label,
+} = Astro.props;
 ---
 
-<a href={href} class:list={["button", `button-${variant}`]} download={download}>
+<a
+  href={href}
+  class:list={["button", `button-${variant}`]}
+  download={download}
+  target={target}
+  rel={target === "_blank" ? "noopener" : undefined}
+  aria-label={label}
+>
   <slot />
   <Icon name={icon} />
 </a>

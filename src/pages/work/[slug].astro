@@ -1,4 +1,5 @@
 ---
+import Copy from "../../components/Copy.astro";
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
 import Icon from "../../components/Icon.astro";
@@ -25,16 +26,26 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     <p class="eyebrow">
       {p.name} / {p.discipline}
     </p>
-    <h1>{p.title}</h1>
-    <p class="case-summary">{p.summary}</p>
+    <Copy as="h1">{p.title}</Copy>
+    <Copy class="case-summary">{p.summary}</Copy>
     <div class="case-actions">
-      <Button href={p.pdf} variant="primary" icon="diagonal">
-        View original report
+      <Button
+        href={p.pdf}
+        variant="primary"
+        icon="diagonal"
+        target="_blank"
+        label={`Preview the ${p.name} report PDF (opens in a new tab)`}
+      >
+        Preview PDF
       </Button>
-      <Button href={p.pdf} variant="text" icon="download" download>
+      <Button href={p.pdf} variant="secondary" icon="download" download>
         Download PDF
       </Button>
-      <span>{p.pdfLabel}</span>
+      <span>
+        {p.pdfLabel}
+        <br />
+        Preview opens in a new tab
+      </span>
     </div>
     <section class="case-snapshot" aria-label={p.snapshotTitle}>
       <p class="eyebrow">{p.snapshotTitle}</p>
@@ -52,7 +63,7 @@ const next = projects.find((project) => project.slug !== p.slug)!;
               </span>
               {item.label}
             </dt>
-            <dd>{item.detail}</dd>
+            <Copy as="dd">{item.detail}</Copy>
           </div>
         ))}
       </dl>
@@ -60,47 +71,74 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     <div class="case-meta">
       <div>
         <span class="eyebrow">Project type</span>
-        <p>{p.type}</p>
+        <Copy>{p.type}</Copy>
       </div>
       <div>
         <span class="eyebrow">Scope</span>
-        <p>{p.scope}</p>
+        <Copy>{p.scope}</Copy>
       </div>
       <div>
         <span class="eyebrow">Focus</span>
-        <p>{p.tags.join(" · ")}</p>
+        <Copy>{p.tags.join(" · ")}</Copy>
       </div>
     </div>
-    <p class="case-disclosure">
+    <Copy class="case-disclosure">
       Self-initiated portfolio study. {p.name} did not commission, endorse, or
       pay for this work. No affiliation is implied.
-    </p>
+    </Copy>
   </div>
   <div class:list={["case-banner", `case-banner-${p.imageKey}`]}>
     <div class="container">
       {p.imageKey === "nike" ? (
-        <img
-          src="/images/portfolio/nike-1.webp"
-          width="1440"
-          height="994"
-          alt="Original Nike case-study cover. The unbranded boot illustration is AI-generated concept art, not an official Nike product; availability states are illustrative."
-          fetchpriority="high"
-        />
-      ) : (
-        <div class="case-report-pair">
+        <a
+          class="case-cover-link"
+          href="/images/portfolio/nike-1.webp"
+          aria-label="View the original Nike report cover at full size"
+        >
           <img
-            src="/images/portfolio/saucedemo-1.webp"
+            src="/images/portfolio/nike-1.webp"
             width="1440"
-            height="1863"
-            alt="Original SauceDemo case-study cover with an annotated checkout screenshot and a summary of the review."
+            height="994"
+            alt="Original Nike case-study cover. The unbranded boot illustration is AI-generated concept art, not an official Nike product; availability states are illustrative."
             fetchpriority="high"
           />
-          <img
-            src="/images/portfolio/saucedemo-2.webp"
-            width="1440"
-            height="1863"
-            alt="Original executive summary listing three observed functional bugs, two proposed improvements, and test-environment boundaries."
-          />
+          <span>
+            View full size <Icon name="diagonal" />
+          </span>
+        </a>
+      ) : (
+        <div class="case-report-pair">
+          <a
+            class="case-cover-link"
+            href="/images/portfolio/saucedemo-1.webp"
+            aria-label="View SauceDemo report page 1 at full size"
+          >
+            <img
+              src="/images/portfolio/saucedemo-1.webp"
+              width="1440"
+              height="1863"
+              alt="Original SauceDemo case-study cover with an annotated checkout screenshot and a summary of the review."
+              fetchpriority="high"
+            />
+            <span>
+              View full size <Icon name="diagonal" />
+            </span>
+          </a>
+          <a
+            class="case-cover-link"
+            href="/images/portfolio/saucedemo-2.webp"
+            aria-label="View SauceDemo report page 2 at full size"
+          >
+            <img
+              src="/images/portfolio/saucedemo-2.webp"
+              width="1440"
+              height="1863"
+              alt="Original executive summary listing three observed functional bugs, two proposed improvements, and test-environment boundaries."
+            />
+            <span>
+              View full size <Icon name="diagonal" />
+            </span>
+          </a>
         </div>
       )}
     </div>
@@ -108,24 +146,24 @@ const next = projects.find((project) => project.slug !== p.slug)!;
   <section class="container section case-context">
     <div>
       <p class="eyebrow">01 / Context & scope</p>
-      <h2>
+      <Copy as="h2">
         A closer look.
         <br />
         <em>A defined boundary.</em>
-      </h2>
+      </Copy>
     </div>
     <div>
-      <p class="large-copy">{p.context}</p>
+      <Copy class="large-copy">{p.context}</Copy>
       <div class="scope-note">
         <span class="eyebrow">What this review establishes</span>
-        <p>{p.boundary}</p>
+        <Copy>{p.boundary}</Copy>
       </div>
     </div>
   </section>
   <section class="case-findings-section section">
     <div class="container">
       <p class="eyebrow">02 / {p.findingsLabel}</p>
-      <h2>{p.findingsTitle}</h2>
+      <Copy as="h2">{p.findingsTitle}</Copy>
       <div class="findings-grid">
         {p.findings.map((finding, i) => (
           <article data-reveal>
@@ -133,8 +171,8 @@ const next = projects.find((project) => project.slug !== p.slug)!;
               0{i + 1}
               <span>{finding.tag}</span>
             </div>
-            <h3>{finding.title}</h3>
-            <p>{finding.text}</p>
+            <Copy as="h3">{finding.title}</Copy>
+            <Copy>{finding.text}</Copy>
           </article>
         ))}
       </div>
@@ -144,11 +182,11 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     <div class="section-heading">
       <p class="eyebrow">03 / Inside the original report</p>
       <div class="section-heading-row">
-        <h2>Evidence you can inspect.</h2>
-        <p>
+        <Copy as="h2">Evidence you can inspect.</Copy>
+        <Copy>
           Original PDF pages, rendered for the web. Select a page to inspect the
           full-size image.
-        </p>
+        </Copy>
       </div>
     </div>
     <div
@@ -159,7 +197,7 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     >
       {p.visuals.map((visual) => (
         <figure data-reveal>
-          <h3>{visual.title}</h3>
+          <Copy as="h3">{visual.title}</Copy>
           <a
             class="report-image-link"
             href={`/images/portfolio/${p.imageKey}-${visual.page}.webp`}
@@ -172,11 +210,16 @@ const next = projects.find((project) => project.slug !== p.slug)!;
               alt={visual.alt}
               loading="lazy"
             />
-            <span>
-              View full size <Icon name="diagonal" />
+            <span class="report-preview-controls">
+              <span class="report-page-label">
+                Original report · Page {visual.page}
+              </span>
+              <span class="report-preview-action">
+                View full size <Icon name="diagonal" />
+              </span>
             </span>
           </a>
-          <figcaption>{visual.caption}</figcaption>
+          <Copy as="figcaption">{visual.caption}</Copy>
         </figure>
       ))}
     </div>
@@ -185,17 +228,17 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     <div class="container case-context">
       <div>
         <p class="eyebrow">04 / Recommendations & deliverables</p>
-        <h2>
+        <Copy as="h2">
           From observation
           <br />
           to <em>action.</em>
-        </h2>
+        </Copy>
         <ul class="deliverables-list">
           {p.deliverables.map((item) => (
-            <li>
+            <Copy as="li">
               <Icon name="check" />
               {item}
-            </li>
+            </Copy>
           ))}
         </ul>
       </div>
@@ -203,8 +246,8 @@ const next = projects.find((project) => project.slug !== p.slug)!;
         {p.recommendations.map((item, i) => (
           <article data-reveal>
             <span class="eyebrow">0{i + 1} / Recommendation</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
+            <Copy as="h3">{item.title}</Copy>
+            <Copy>{item.text}</Copy>
           </article>
         ))}
       </div>
@@ -213,19 +256,19 @@ const next = projects.find((project) => project.slug !== p.slug)!;
       <div class="container validation-metrics">
         <div>
           <p class="eyebrow">Proposed validation</p>
-          <h3>How the concepts could be evaluated.</h3>
-          <p>
+          <Copy as="h3">How the concepts could be evaluated.</Copy>
+          <Copy>
             These are proposed measures, not results. Establish a baseline and
             agree targets before testing; report sample size, task conditions,
             and outcomes separately.
-          </p>
+          </Copy>
         </div>
         <ul>
           {p.validationMetrics.map((metric) => (
-            <li>
-              <h4>{metric.title}</h4>
-              <p>{metric.text}</p>
-            </li>
+            <Copy as="li">
+              <Copy as="h4">{metric.title}</Copy>
+              <Copy>{metric.text}</Copy>
+            </Copy>
           ))}
         </ul>
       </div>
@@ -234,34 +277,34 @@ const next = projects.find((project) => project.slug !== p.slug)!;
   <section class="container section handoff-section">
     <div>
       <p class="eyebrow">05 / A sample development handoff</p>
-      <h2>
+      <Copy as="h2">
         Specific enough
         <br />
         to <em>build from.</em>
-      </h2>
-      <p>
+      </Copy>
+      <Copy>
         A recommendation becomes useful when the behavior is clear and the open
         decisions are visible.
-      </p>
+      </Copy>
     </div>
     <article class="acceptance-card" data-reveal>
       <div class="acceptance-top">
         <span class="eyebrow">User story / 01</span>
         <span>Proposed</span>
       </div>
-      <h3>{p.story}</h3>
-      <h4>Acceptance criteria</h4>
+      <Copy as="h3">{p.story}</Copy>
+      <Copy as="h4">Acceptance criteria</Copy>
       <ol>
         {p.criteria.map((item) => (
-          <li>{item}</li>
+          <Copy as="li">{item}</Copy>
         ))}
       </ol>
-      <p class="acceptance-note">{p.handoffNote}</p>
+      <Copy class="acceptance-note">{p.handoffNote}</Copy>
     </article>
   </section>
   <section class="container outcome-note">
     <span class="eyebrow">The output, honestly stated</span>
-    <p>{p.outcome}</p>
+    <Copy>{p.outcome}</Copy>
     <Button href={p.pdf} variant="text" icon="download" download>
       Download the complete report
     </Button>
@@ -270,21 +313,22 @@ const next = projects.find((project) => project.slug !== p.slug)!;
     <div class="container case-next-grid">
       <div>
         <p class="eyebrow">A fresh perspective on your product</p>
-        <h2>
+        <Copy as="h2">
           What needs
-          <br />a <em>closer look?</em>
-        </h2>
+          <br />
+          a&nbsp;<em>closer look?</em>
+        </Copy>
         <Button href={emailHref} icon="diagonal">
           Discuss a project
         </Button>
       </div>
       <a class="next-project" href={`/work/${next.slug}/`}>
         <span class="eyebrow">Explore the other study</span>
-        <h3>
+        <Copy as="h3">
           {next.name}
           <Icon name="diagonal" />
-        </h3>
-        <p>{next.title}</p>
+        </Copy>
+        <Copy>{next.title}</Copy>
         <span class="text-link">
           View case study <Icon />
         </span>

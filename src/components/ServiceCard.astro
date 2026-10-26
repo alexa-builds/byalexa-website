@@ -1,4 +1,5 @@
 ---
+import Copy from "./Copy.astro";
 import Icon from "./Icon.astro";
 interface Props {
   number: string;
@@ -15,15 +16,15 @@ const { number, title, lead, includes, deliverable } = Astro.props;
     <span class="service-number">{number}</span>
     <Icon name="diagonal" />
   </div>
-  <h3>{title}</h3>
-  <p>{lead}</p>
+  <Copy as="h3">{title}</Copy>
+  <Copy>{lead}</Copy>
   <ul>
     {includes.map((item) => (
-      <li>{item}</li>
+      <Copy as="li">{item}</Copy>
     ))}
   </ul>
   <div class="service-deliverable">
     <span class="eyebrow">What you receive</span>
-    <p>{deliverable}</p>
+    <Copy>{deliverable}</Copy>
   </div>
 </article>
