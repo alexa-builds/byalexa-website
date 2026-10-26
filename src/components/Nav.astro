@@ -1,0 +1,64 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { navigation } from "../config";
+---
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <Logo />
+    <span class="brand-description">
+      Independent product
+      <br />
+      quality & improvement
+    </span>
+    <button
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="main-navigation"
+      type="button"
+    >
+      <span class="menu-label">Menu</span>
+      <span class="menu-lines" aria-hidden="true"></span>
+    </button>
+    <nav id="main-navigation" aria-label="Main navigation">
+      {navigation.map((link) => (
+        <a
+          href={link.href}
+          class:list={[{ "nav-contact": link.label === "Contact" }]}
+        >
+          {link.label === "Contact" ? "Let’s talk" : link.label}
+          {link.label === "Contact" && <Icon name="diagonal" />}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#main-navigation");
+  const close = () => toggle?.setAttribute("aria-expanded", "false");
+  toggle?.addEventListener("click", () =>
+    toggle.setAttribute(
+      "aria-expanded",
+      String(toggle.getAttribute("aria-expanded") !== "true"),
+    ),
+  );
+  nav?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!(event.target as HTMLElement).closest(".nav-bar")) close();
+  });
+  window.matchMedia("(min-width: 761px)").addEventListener("change", close);
+  document.documentElement.classList.add("nav-ready");
+</script>

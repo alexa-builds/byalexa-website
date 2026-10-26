@@ -1,0 +1,28 @@
+---
+interface Props {
+  name?: "arrow" | "diagonal" | "check" | "download";
+  class?: string;
+}
+const { name = "arrow", class: className } = Astro.props;
+const paths = {
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+  diagonal: "M6 18 18 6M6 6h12v12",
+  check: "m5 12 4 4L19 6",
+  download: "M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5",
+};
+---
+
+<svg
+  class={className}
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

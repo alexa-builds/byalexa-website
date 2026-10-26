@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  number: string;
+  title: string;
+  lead: string;
+  includes: string[];
+  deliverable: string;
+}
+const { number, title, lead, includes, deliverable } = Astro.props;
+---
+
+<article class="service-card" data-reveal>
+  <div class="service-card-top">
+    <span class="service-number">{number}</span>
+    <Icon name="diagonal" />
+  </div>
+  <h3>{title}</h3>
+  <p>{lead}</p>
+  <ul>
+    {includes.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+  <div class="service-deliverable">
+    <span class="eyebrow">What you receive</span>
+    <p>{deliverable}</p>
+  </div>
+</article>

@@ -1,16 +1,371 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Contact from "../components/Contact.astro";
+import { projects } from "../data/projects";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="accent-dot" aria-hidden="true"></span>A fresh perspective.
+        A clear way forward.
+      </p>
+      <h1 id="hero-title">
+        Find what’s
+        <br />
+        broken.
+        <br />
+        <em>
+          Discover
+          <br />
+          what’s next.
+        </em>
+      </h1>
+      <p class="hero-description">
+        I help digital product teams uncover functional issues, make sense of
+        user friction, and turn findings into requirements developers can act
+        on.
+      </p>
+      <div class="hero-actions">
+        <Button href="#contact" icon="diagonal">
+          Discuss a project
+        </Button>
+        <Button href="#work" variant="text">
+          Explore my work
+        </Button>
+      </div>
+      <p class="hero-signoff">
+        Human-led testing. Independent product thinking.
+      </p>
+    </div>
+    <div
+      class="analysis-composition"
+      aria-label="An illustrative review workflow, from observation to developer-ready recommendation"
+    >
+      <div class="composition-topline">
+        <span class="eyebrow">A closer look changes things.</span>
+        <span class="crosshair" aria-hidden="true">
+          +
+        </span>
+      </div>
+      <div class="journey-line" aria-hidden="true">
+        <span>Product</span>
+        <span>Perspective</span>
+        <span>Progress</span>
+      </div>
+      <div class="review-window">
+        <div class="review-window-bar">
+          <span class="window-dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span>Product review / Checkout journey</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+        <div class="review-window-body">
+          <div class="review-sidebar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="review-content">
+            <p class="eyebrow">01 / Observe</p>
+            <h3>
+              One small interaction.
+              <br />A journey interrupted.
+            </h3>
+            <div class="sample-field">
+              <span>Last name</span>
+              <div>
+                <span class="sample-cursor" aria-hidden="true"></span>
+                <span class="annotation-pin">01</span>
+              </div>
+            </div>
+            <div class="sample-bottom">
+              <span>Customer information</span>
+              <span aria-hidden="true">Continue →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="finding-note">
+        <div class="note-top">
+          <span class="eyebrow">02 / Understand</span>
+          <span class="priority-tag">High priority</span>
+        </div>
+        <h3>More than a broken field.</h3>
+        <p>
+          A required detail blocks the journey.
+          <br />
+          Document the behavior. Explain the impact.
+        </p>
+        <div class="note-bottom">
+          <span>Evidence</span>
+          <span>Context</span>
+          <span>Priority</span>
+        </div>
+      </div>
+      <div class="handoff-note">
+        <span class="handoff-icon">
+          <Icon name="check" />
+        </span>
+        <div>
+          <p class="eyebrow">03 / Make it actionable</p>
+          <p>Clear findings. Testable requirements.</p>
+        </div>
+        <Icon name="diagonal" />
+      </div>
+      <p class="composition-caption">
+        Illustrative workflow · Inspired by the SauceDemo study
+      </p>
+    </div>
+  </section>
+  <div class="audience-strip">
+    <div class="container">
+      <p>
+        For teams building
+        <br />
+        <strong>something worth improving.</strong>
+      </p>
+      <ul>
+        <li>SaaS & startups</li>
+        <li>Software agencies</li>
+        <li>Product teams</li>
+        <li>E-commerce</li>
+      </ul>
+    </div>
+  </div>
+  <section id="services" class="section container">
+    <SectionHeading
+      number="01"
+      label="How I can help"
+      title="Find the issue. See the opportunity."
+      text="A focused review of your product, with the context and clarity to decide what happens next."
+    />
+    <div class="services-grid">
+      <ServiceCard
+        number="01"
+        title="Functional QA Testing"
+        lead="Know where the experience breaks before the issue becomes someone else’s problem."
+        includes={[
+          "Manual testing of agreed features and journeys",
+          "Reproduction steps and annotated evidence",
+          "Severity assessment and clear user impact",
+        ]}
+        deliverable="A structured bug report your team can investigate and retest."
+      />
+      <ServiceCard
+        number="02"
+        title="Product & UX Audits"
+        lead="Look beyond whether a feature works to understand how the whole journey feels."
+        includes={[
+          "Independent review of selected user journeys",
+          "Usability friction and unclear product behavior",
+          "Evidence-led opportunities for improvement",
+        ]}
+        deliverable="A prioritized review that separates observations from proposed improvements."
+      />
+      <ServiceCard
+        number="03"
+        title="Developer-Ready Requirements"
+        lead="Close the gap between “this could be better” and a change your team can build."
+        includes={[
+          "Findings translated into practical recommendations",
+          "User stories and testable acceptance criteria",
+          "Dependencies and open product decisions",
+        ]}
+        deliverable="A clear development handoff, with priorities and acceptance conditions."
+      />
+    </div>
+    <p class="section-footnote">
+      A focused feature review or a broader user journey. We agree the scope
+      before the work begins.
+    </p>
+  </section>
+  <section id="work" class="section work-section">
+    <div class="container">
+      <SectionHeading
+        number="02"
+        label="Selected work"
+        title="The thinking, made tangible."
+        text="Two independent studies. A closer look at the evidence, the decisions, and the deliverables."
+      />
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+      <p class="portfolio-disclosure">
+        <span class="disclosure-mark" aria-hidden="true">
+          ↳
+        </span>{" "}
+        Self-initiated portfolio studies. Neither Nike nor SauceDemo
+        commissioned, endorsed, or paid for this work. Proposed features are
+        concepts; no implementation results or measured improvements are
+        claimed.
+      </p>
+    </div>
+  </section>
+  <section class="judgment-section section">
+    <div class="container judgment-grid">
+      <div class="judgment-title" data-reveal>
+        <p class="eyebrow">
+          <span class="section-number">03</span>The value of perspective
+        </p>
+        <h2>
+          Automated checks
+          <br />
+          find issues.
+          <br />
+          <em>
+            Human judgment
+            <br />
+            adds context.
+          </em>
+        </h2>
+      </div>
+      <div class="judgment-copy" data-reveal>
+        <div class="perspective-symbol" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <i></i>
+        </div>
+        <p class="large-copy">
+          Good tools help you build.
+          <br />
+          An independent perspective helps you decide.
+        </p>
+        <p>
+          AI and automation are useful parts of product development. A
+          thoughtful review complements them by looking at the journey as a
+          user, questioning assumptions beyond the original requirements, and
+          weighing findings against product priorities.
+        </p>
+        <p>
+          My Product Ownership and Business Analysis background connects those
+          observations to practical decisions and developer-ready
+          recommendations.
+        </p>
+        <div class="judgment-equation">
+          <span>Testing</span>
+          <span aria-hidden="true">+</span>
+          <span>Product thinking</span>
+          <span aria-hidden="true">→</span>
+          <strong>Clear next steps</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="about" class="section container about-grid">
+    <div class="about-aside" data-reveal>
+      <p class="eyebrow">
+        <span class="section-number">04</span>The person behind the review
+      </p>
+      <div class="about-monogram" aria-hidden="true">
+        <span>a</span>
+        <span class="monogram-detail">
+          A different
+          <br />
+          point of view.
+        </span>
+      </div>
+      <p class="about-name">
+        Alexa<span>Independent Product & QA Specialist</span>
+      </p>
+    </div>
+    <div class="about-copy" data-reveal>
+      <h2>
+        A product mindset.
+        <br />
+        <em>An eye for the detail.</em>
+      </h2>
+      <p class="large-copy">
+        I’m Alexa. I bring the perspective of a Product Owner, Business Analyst,
+        and team leader to the details that shape a digital experience.
+      </p>
+      <p>
+        My background spans Big Data analysis, data analytics, and digital
+        product development in major international companies. I’ve worked with
+        stakeholders, developers, and cross-functional teams through Agile
+        delivery.
+      </p>
+      <p>
+        That experience shapes how I review a product: understand the context,
+        document what the evidence supports, and make the next decision easier.
+        You get structured findings and practical requirements, with a clear
+        distinction between an observed issue and an idea to explore.
+      </p>
+      <div class="experience-tags">
+        <span>Product Ownership</span>
+        <span>Business Analysis</span>
+        <span>Big Data & analytics</span>
+        <span>Agile collaboration</span>
+        <span>Stakeholder management</span>
+        <span>Team leadership</span>
+      </div>
+    </div>
+  </section>
+  <section id="process" class="section process-section">
+    <div class="container">
+      <SectionHeading
+        number="05"
+        label="How I work"
+        title="A clear process. Room for your day."
+        text="Focused work, clear communication, and no unnecessary meetings. Projects can run asynchronously through written updates."
+      />
+      <ol class="process-grid">
+        <li data-reveal>
+          <span class="process-number">01</span>
+          <h3>Define the scope.</h3>
+          <p>
+            Agree the product area, priority journeys, access, and what a useful
+            deliverable looks like.
+          </p>
+        </li>
+        <li data-reveal>
+          <span class="process-number">02</span>
+          <h3>Review & test.</h3>
+          <p>
+            Explore the agreed experience, test its behavior, and capture the
+            evidence behind each finding.
+          </p>
+        </li>
+        <li data-reveal>
+          <span class="process-number">03</span>
+          <h3>Make sense of it.</h3>
+          <p>
+            Document user impact, assess severity, and separate functional
+            defects from improvement ideas.
+          </p>
+        </li>
+        <li data-reveal>
+          <span class="process-number">04</span>
+          <h3>Give you next steps.</h3>
+          <p>
+            Deliver an actionable report with prioritized recommendations and
+            agreed development requirements.
+          </p>
+        </li>
+      </ol>
+      <div class="process-bottom">
+        <span class="accent-dot" aria-hidden="true"></span>
+        <p>
+          One independent specialist. A direct line from your brief to your
+          findings.
+        </p>
+        <a class="text-link" href="#contact">
+          Start a conversation <Icon />
+        </a>
+      </div>
+    </div>
+  </section>
+  <Contact />
+</Layout>

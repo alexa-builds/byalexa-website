@@ -1,0 +1,252 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+import { projects } from "../../data/projects";
+import { site, emailHref } from "../../config";
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+const { project: p } = Astro.props;
+const next = projects.find((project) => project.slug !== p.slug)!;
+---
+
+<Layout
+  title={`${p.name} — ${p.discipline} | ${site.name}`}
+  description={p.short}
+>
+  <div class="container case-hero">
+    <a class="back-link" href="/#work">
+      ← Selected work
+    </a>
+    <p class="eyebrow">
+      {p.name} / {p.discipline}
+    </p>
+    <h1>{p.title}</h1>
+    <p class="case-summary">{p.summary}</p>
+    <div class="case-actions">
+      <Button href={p.pdf} variant="primary" icon="diagonal">
+        View original report
+      </Button>
+      <Button href={p.pdf} variant="text" icon="download" download>
+        Download PDF
+      </Button>
+      <span>{p.pdfLabel}</span>
+    </div>
+    <div class="case-meta">
+      <div>
+        <span class="eyebrow">Project type</span>
+        <p>{p.type}</p>
+      </div>
+      <div>
+        <span class="eyebrow">Scope</span>
+        <p>{p.scope}</p>
+      </div>
+      <div>
+        <span class="eyebrow">Focus</span>
+        <p>{p.tags.join(" · ")}</p>
+      </div>
+    </div>
+    <p class="case-disclosure">
+      Self-initiated portfolio study. {p.name} did not commission, endorse, or
+      pay for this work. No affiliation is implied.
+    </p>
+  </div>
+  <div class:list={["case-banner", `case-banner-${p.imageKey}`]}>
+    <div class="container">
+      {p.imageKey === "nike" ? (
+        <img
+          src="/images/portfolio/nike-1.webp"
+          width="1440"
+          height="994"
+          alt="Original Nike case-study cover. The unbranded boot illustration is AI-generated concept art, not an official Nike product; availability states are illustrative."
+          fetchpriority="high"
+        />
+      ) : (
+        <div class="case-report-pair">
+          <img
+            src="/images/portfolio/saucedemo-1.webp"
+            width="1440"
+            height="1863"
+            alt="Original SauceDemo case-study cover with an annotated checkout screenshot and a summary of the review."
+            fetchpriority="high"
+          />
+          <img
+            src="/images/portfolio/saucedemo-2.webp"
+            width="1440"
+            height="1863"
+            alt="Original executive summary listing three observed functional bugs, two proposed improvements, and test-environment boundaries."
+          />
+        </div>
+      )}
+    </div>
+  </div>
+  <section class="container section case-context">
+    <div>
+      <p class="eyebrow">01 / Context & scope</p>
+      <h2>
+        A closer look.
+        <br />
+        <em>A defined boundary.</em>
+      </h2>
+    </div>
+    <div>
+      <p class="large-copy">{p.context}</p>
+      <div class="scope-note">
+        <span class="eyebrow">What this review establishes</span>
+        <p>{p.boundary}</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-findings-section section">
+    <div class="container">
+      <p class="eyebrow">02 / {p.findingsLabel}</p>
+      <h2>What the review brought into focus.</h2>
+      <div class="findings-grid">
+        {p.findings.map((finding, i) => (
+          <article data-reveal>
+            <div class="finding-index">
+              0{i + 1}
+              <span>{finding.tag}</span>
+            </div>
+            <h3>{finding.title}</h3>
+            <p>{finding.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="container section case-visuals">
+    <div class="section-heading">
+      <p class="eyebrow">03 / Inside the original report</p>
+      <div class="section-heading-row">
+        <h2>Evidence you can inspect.</h2>
+        <p>
+          Original PDF pages, rendered for the web. Select a page to inspect the
+          full-size image.
+        </p>
+      </div>
+    </div>
+    <div
+      class:list={[
+        "visual-gallery",
+        { "visual-gallery-portrait": p.imageKey === "saucedemo" },
+      ]}
+    >
+      {p.visuals.map((visual) => (
+        <figure data-reveal>
+          <h3>{visual.title}</h3>
+          <a
+            class="report-image-link"
+            href={`/images/portfolio/${p.imageKey}-${visual.page}.webp`}
+            aria-label={`Open full-size original report page ${visual.page}: ${visual.title}`}
+          >
+            <img
+              src={`/images/portfolio/${p.imageKey}-${visual.page}.webp`}
+              width="1440"
+              height={p.imageKey === "nike" ? 994 : 1863}
+              alt={visual.alt}
+              loading="lazy"
+            />
+            <span>
+              View full size <Icon name="diagonal" />
+            </span>
+          </a>
+          <figcaption>{visual.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section class="section recommendations-section">
+    <div class="container case-context">
+      <div>
+        <p class="eyebrow">04 / Recommendations & deliverables</p>
+        <h2>
+          From observation
+          <br />
+          to <em>action.</em>
+        </h2>
+        <ul class="deliverables-list">
+          {p.deliverables.map((item) => (
+            <li>
+              <Icon name="check" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="recommendations-list">
+        {p.recommendations.map((item, i) => (
+          <article data-reveal>
+            <span class="eyebrow">0{i + 1} / Recommendation</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="container section handoff-section">
+    <div>
+      <p class="eyebrow">05 / A sample development handoff</p>
+      <h2>
+        Specific enough
+        <br />
+        to <em>build from.</em>
+      </h2>
+      <p>
+        A recommendation becomes useful when the behavior is clear and the open
+        decisions are visible.
+      </p>
+    </div>
+    <article class="acceptance-card" data-reveal>
+      <div class="acceptance-top">
+        <span class="eyebrow">User story / 01</span>
+        <span>Proposed</span>
+      </div>
+      <h3>{p.story}</h3>
+      <h4>Acceptance criteria</h4>
+      <ol>
+        {p.criteria.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+      <p class="acceptance-note">{p.handoffNote}</p>
+    </article>
+  </section>
+  <section class="container outcome-note">
+    <span class="eyebrow">The output, honestly stated</span>
+    <p>{p.outcome}</p>
+    <Button href={p.pdf} variant="text" icon="download" download>
+      Download the complete report
+    </Button>
+  </section>
+  <section class="case-next section">
+    <div class="container case-next-grid">
+      <div>
+        <p class="eyebrow">A fresh perspective on your product</p>
+        <h2>
+          What needs
+          <br />a <em>closer look?</em>
+        </h2>
+        <Button href={emailHref} icon="diagonal">
+          Discuss a project
+        </Button>
+      </div>
+      <a class="next-project" href={`/work/${next.slug}/`}>
+        <span class="eyebrow">Explore the other study</span>
+        <h3>
+          {next.name}
+          <Icon name="diagonal" />
+        </h3>
+        <p>{next.title}</p>
+        <span class="text-link">
+          View case study <Icon />
+        </span>
+      </a>
+    </div>
+  </section>
+</Layout>

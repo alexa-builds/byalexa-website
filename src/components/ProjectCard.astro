@@ -1,0 +1,80 @@
+---
+import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<article class:list={["project-card", `project-${p.imageKey}`]} data-reveal>
+  <a
+    class="project-link"
+    href={`/work/${p.slug}/`}
+    aria-label={`Read the ${p.name} case study`}
+  >
+    <div class="project-art">
+      <div class="art-meta">
+        <span>{p.name} / Independent study</span>
+        <span>{p.number}</span>
+      </div>
+      {p.imageKey === "saucedemo" ? (
+        <div class="report-composition">
+          <img
+            class="report-back"
+            src="/images/portfolio/saucedemo-6-small.webp"
+            width="720"
+            height="932"
+            alt=""
+            loading="lazy"
+          />
+          <img
+            class="report-front"
+            src="/images/portfolio/saucedemo-3-small.webp"
+            width="720"
+            height="932"
+            alt="Original annotated SauceDemo bug report page."
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <img
+          class="nike-cover"
+          src="/images/portfolio/nike-1-small.webp"
+          srcset="/images/portfolio/nike-1-small.webp 720w, /images/portfolio/nike-1.webp 1440w"
+          sizes="(max-width: 760px) 90vw, 45vw"
+          width="1440"
+          height="994"
+          alt="Original Nike portfolio cover with an unbranded concept boot illustration and sample availability overlay."
+          loading="lazy"
+        />
+      )}
+      <span class="project-art-label">
+        {p.imageKey === "saucedemo"
+          ? "Original test evidence & requirements"
+          : "Independent review & proposed concepts"}
+      </span>
+      <span class="project-open">
+        <Icon name="diagonal" />
+      </span>
+    </div>
+    <div class="project-description">
+      <p class="eyebrow">{p.discipline}</p>
+      <h3>
+        {p.name}
+        <span>
+          <Icon name="diagonal" />
+        </span>
+      </h3>
+      <p>{p.short}</p>
+      <div class="tags">
+        {p.tags.map((tag) => (
+          <span>{tag}</span>
+        ))}
+      </div>
+      <span class="text-link">
+        Explore the case study <Icon />
+      </span>
+    </div>
+  </a>
+</article>

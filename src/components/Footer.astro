@@ -1,0 +1,39 @@
+---
+import Logo from "./Logo.astro";
+import { navigation, site } from "../config";
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div>
+      <Logo footer />
+      <p>
+        Independent thinking.
+        <br />
+        Better product decisions.
+      </p>
+    </div>
+    <nav aria-label="Footer navigation">
+      {navigation.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      {site.socialLinks.map((link) => (
+        <a href={link.url} rel="me">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <a class="footer-email" href={`mailto:${site.email}`}>
+      {site.email}
+    </a>
+  </div>
+  <div class="container footer-bottom">
+    <span>
+      © {new Date().getFullYear()} {site.name}
+    </span>
+    <span>
+      {site.person} · {site.role}
+    </span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
