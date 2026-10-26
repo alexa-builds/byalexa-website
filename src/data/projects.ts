@@ -19,6 +19,31 @@ export const projects = [
     boundary:
       "Chrome and Safari were included in the review, but issue-level browser attribution, browser versions, OS, build, and account scenario were not recorded. This does not establish that each issue reproduced in both browsers. Mobile, security, load testing, and production payment processing were outside scope.",
     findingsLabel: "Observed in manual testing",
+    findingsTitle: "Three functional issues, clearly documented.",
+    snapshotTitle: "The review at a glance",
+    highlights: [
+      {
+        value: "03",
+        label: "Functional bugs",
+        detail: "Observed in manual testing",
+      },
+      {
+        value: "02",
+        label: "Product improvements",
+        detail: "Proposed, not implemented",
+      },
+      {
+        value: "05",
+        label: "Annotated screenshots",
+        detail: "Evidence in the original report",
+      },
+    ],
+    summaryPoints: [
+      "3 functional bugs",
+      "2 proposed improvements",
+      "5 annotated screenshots",
+    ],
+    validationMetrics: [],
     findings: [
       {
         tag: "P1 · High severity",
@@ -106,6 +131,49 @@ export const projects = [
     boundary:
       "The scope was category screenshots and secondary research. It did not include a logged-in journey, combined-stock testing, a mobile audit, or a participant usability study. Historical forum accounts, often from other markets, informed hypotheses; they do not establish Nike PT stock conditions or representative customer needs.",
     findingsLabel: "Observations & research hypotheses",
+    findingsTitle: "Discovery, transparency, and comparison.",
+    snapshotTitle: "What this independent study explores",
+    highlights: [
+      {
+        value: "01",
+        label: "Variant discovery",
+        detail: "Size, surface, and color availability",
+      },
+      {
+        value: "02",
+        label: "Product transparency",
+        detail: "Model information and fit designations",
+      },
+      {
+        value: "03",
+        label: "Comparison concepts",
+        detail: "An optional, data-grounded AI extension",
+      },
+      {
+        value: "04",
+        label: "A practical handoff",
+        detail: "Proposed requirements and success metrics",
+      },
+    ],
+    summaryPoints: [
+      "Variant discovery",
+      "Fit transparency",
+      "Comparison concepts",
+    ],
+    validationMetrics: [
+      {
+        title: "Finding a suitable variant",
+        text: "Share of shoppers finding an in-stock variant matching their size, surface, and color.",
+      },
+      {
+        title: "Understanding the fit designation",
+        text: "Share of tested shoppers correctly interpreting the product designation.",
+      },
+      {
+        title: "Trustworthy comparison answers",
+        text: "Share of comparison answers that are factually accurate and appropriately sourced.",
+      },
+    ],
     findings: [
       {
         tag: "Observation → hypothesis",

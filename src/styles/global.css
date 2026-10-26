@@ -23,14 +23,18 @@
 }
 
 :root {
-  --paper: #f5f3ec;
-  --white: #fdfcf8;
-  --ink: #252722;
-  --muted: #62645c;
-  --accent: #b44427;
-  --accent-light: #eee0d5;
-  --line: #d7d7cc;
-  --dark: #272d28;
+  --paper: #f8f6fb;
+  --white: #ffffff;
+  --ink: #292038;
+  --muted: #5e566a;
+  --accent: #6f55a1;
+  --accent-light: #e9e0ff;
+  --line: #ddd6e7;
+  --dark: #292038;
+  --lavender: #a78bfa;
+  --lavender-light: #c5aff8;
+  --surface: #f0ecf6;
+  --on-dark: #ded4ec;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
   --gutter: clamp(22px, 4.5vw, 72px);
@@ -58,7 +62,7 @@ body {
 }
 
 ::selection {
-  background: #d9b5a1;
+  background: #e9e0ff;
   color: var(--ink);
 }
 
@@ -119,7 +123,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(42px, 4.3vw, 66px);
+  font-size: clamp(42px, 4vw, 60px);
 }
 
 h3 {
@@ -172,7 +176,7 @@ button {
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.6;
@@ -258,7 +262,7 @@ button {
 }
 
 .brand-description {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
   color: var(--muted);
   border-left: 1px solid var(--line);
@@ -273,7 +277,7 @@ button {
 }
 
 .nav-bar nav a {
-  font-size: 12px;
+  font-size: 15px;
   position: relative;
   padding-block: 13px;
 }
@@ -322,7 +326,7 @@ button {
   justify-content: space-between;
   gap: 28px;
   padding: 16px 21px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.4;
   font-weight: 500;
   min-height: 52px;
@@ -345,14 +349,17 @@ button {
 }
 
 .button-primary {
-  background: var(--accent);
-  color: var(--white);
-  border-color: var(--accent);
+  background: var(--lavender);
+
+  color: var(--ink);
+
+  border-color: var(--lavender);
 }
 
 .button-primary:hover {
-  background: #92361f;
-  border-color: #92361f;
+  background: #bca5fc;
+
+  border-color: #bca5fc;
 }
 
 .button-secondary {
@@ -375,19 +382,20 @@ button {
 }
 
 .button-light {
-  background: var(--paper);
+  background: var(--lavender);
+
   color: var(--ink);
 }
 
 .button-light:hover {
-  background: #e6e3d8;
+  background: #c5aff8;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 23px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -409,7 +417,7 @@ button {
 
 .hero-copy > .eyebrow {
   margin-bottom: 30px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.11em;
 }
 
@@ -425,8 +433,9 @@ button {
 }
 
 .hero-description {
-  font-size: 15px;
-  max-width: 400px;
+  font-size: 17px;
+
+  max-width: 450px;
   line-height: 1.75;
   margin-top: 30px;
 }
@@ -440,7 +449,7 @@ button {
 }
 
 .hero-signoff {
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   margin-top: 28px;
 }
@@ -450,8 +459,8 @@ button {
   min-width: 0;
   height: 580px;
   background-image:
-    linear-gradient(to right, #deded337 1px, transparent 1px),
-    linear-gradient(to bottom, #deded337 1px, transparent 1px);
+    linear-gradient(to right, #c8bade42 1px, transparent 1px),
+    linear-gradient(to bottom, #c8bade42 1px, transparent 1px);
   background-size: 29px 29px;
   background-position: 11px 8px;
 }
@@ -519,9 +528,9 @@ button {
   left: 0;
   top: 119px;
   width: 94%;
-  border: 1px solid #c9ccc0;
+  border: 1px solid #d3c9e0;
   background: var(--white);
-  box-shadow: 0 15px 25px #25272205;
+  box-shadow: 0 15px 25px #29203808;
   transform: rotate(-2deg);
 }
 
@@ -533,7 +542,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 8px;
+  font-size: 9px;
   color: var(--muted);
 }
 
@@ -545,7 +554,7 @@ button {
 .window-dots i {
   width: 4px;
   height: 4px;
-  border: 1px solid #acaea3;
+  border: 1px solid #afa2c0;
   border-radius: 50%;
 }
 
@@ -563,7 +572,7 @@ button {
 .review-sidebar span {
   display: block;
   height: 4px;
-  background: #d6d9cf;
+  background: #ddd6e7;
   margin-bottom: 13px;
 }
 
@@ -578,7 +587,7 @@ button {
 }
 
 .review-content .eyebrow {
-  font-size: 8px;
+  font-size: 9px;
   color: var(--muted);
 }
 
@@ -601,9 +610,9 @@ button {
   height: 34px;
   border: 1px solid var(--accent);
   position: relative;
-  background: #fbf3ed;
+  background: #f6f2ff;
   margin-top: 5px;
-  box-shadow: 0 0 0 4px #b444270a;
+  box-shadow: 0 0 0 4px #a78bfa1a;
 }
 
 .sample-cursor {
@@ -626,21 +635,21 @@ button {
   border-radius: 50%;
   top: -13px;
   right: -11px;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .sample-bottom {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 8px;
+  font-size: 9px;
   border-top: 1px solid var(--line);
   padding-top: 12px;
   color: var(--muted);
 }
 
 .sample-bottom span:last-child {
-  background: #e6e9df;
+  background: #e9e0ff;
   padding: 4px 11px;
   color: var(--ink);
 }
@@ -649,12 +658,12 @@ button {
   position: absolute;
   right: 0;
   top: 345px;
-  background: #eee2d6;
+  background: #e9e0ff;
   width: 82%;
   padding: 23px 25px 19px;
-  border: 1px solid #dbc3b2;
+  border: 1px solid #cdbdeb;
   transform: rotate(2deg);
-  box-shadow: 0 12px 32px #25272208;
+  box-shadow: 0 12px 32px #2920380a;
 }
 
 .note-top {
@@ -666,15 +675,15 @@ button {
 }
 
 .note-top .eyebrow {
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .priority-tag {
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.5;
-  border: 1px solid #b444275c;
+  border: 1px solid #6f55a15c;
   padding: 3px 6px;
-  color: #963b24;
+  color: #5b428b;
 }
 
 .finding-note h3 {
@@ -694,11 +703,11 @@ button {
   gap: 20px;
   padding-top: 13px;
   margin-top: 16px;
-  border-top: 1px solid #d2bdae;
-  font-size: 8px;
+  border-top: 1px solid #cdbdeb;
+  font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #795743;
+  color: #5b4877;
 }
 
 .note-bottom span::before {
@@ -717,11 +726,11 @@ button {
   gap: 13px;
   background: var(--dark);
   color: var(--paper);
-  box-shadow: 0 8px 20px #2527220a;
+  box-shadow: 0 8px 20px #2920380a;
 }
 
 .handoff-icon {
-  border: 1px solid #949d82;
+  border: 1px solid #b59bdc;
   width: 28px;
   height: 28px;
   display: grid;
@@ -734,8 +743,8 @@ button {
 }
 
 .handoff-note .eyebrow {
-  font-size: 7px;
-  color: #c1c7b8;
+  font-size: 9px;
+  color: #d6cbe7;
   letter-spacing: 0.1em;
   margin-bottom: 2px;
 }
@@ -754,7 +763,8 @@ button {
   position: absolute;
   top: 615px;
   right: 0;
-  font-size: 8px;
+
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -771,7 +781,7 @@ button {
 }
 
 .audience-strip p {
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.6;
   padding-right: 5%;
   border-right: 1px solid var(--line);
@@ -792,7 +802,7 @@ button {
 }
 
 .audience-strip li {
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: -0.01em;
   color: var(--muted);
 }
@@ -814,13 +824,15 @@ button {
 }
 
 .section-heading-row h2 {
-  max-width: 700px;
+  max-width: 720px;
 }
 
 .section-heading-row > p {
-  font-size: 13px;
-  max-width: 300px;
-  flex: 0 0 29%;
+  font-size: 16px;
+
+  max-width: 345px;
+
+  flex: 0 0 31%;
   padding-bottom: 4px;
   line-height: 1.8;
 }
@@ -828,7 +840,10 @@ button {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--line);
+
+  border-block: 0;
+
+  gap: 20px;
 }
 
 .service-card {
@@ -867,19 +882,21 @@ button {
 .service-card h3 {
   font-size: 24px;
   max-width: 270px;
-  min-height: 63px;
+
+  min-height: 64px;
 }
 
 .service-card > p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   margin: 16px 0 22px;
   max-width: 310px;
-  min-height: 70px;
+
+  min-height: 108px;
 }
 
 .service-card ul {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.8;
   margin-bottom: 30px;
@@ -901,18 +918,19 @@ button {
 }
 
 .service-deliverable {
+  min-height: 160px;
   margin-top: auto;
   border-top: 1px solid var(--line);
   padding-top: 19px;
 }
 
 .service-deliverable .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--accent);
 }
 
 .service-deliverable p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   margin-top: 9px;
   max-width: 280px;
@@ -921,12 +939,12 @@ button {
 
 .section-footnote {
   margin-top: 24px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* Selected work */
 .work-section {
-  background: #eaece4;
+  background: #f0ecf6;
 }
 
 .projects-grid {
@@ -939,7 +957,9 @@ button {
   height: 375px;
   position: relative;
   overflow: hidden;
-  background: #d3d9c8;
+  background: #e7def5;
+
+  border-radius: 8px;
 }
 
 .art-meta {
@@ -951,7 +971,7 @@ button {
   align-items: center;
   justify-content: space-between;
   z-index: 3;
-  font-size: 8px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -964,7 +984,7 @@ button {
 .report-composition img {
   position: absolute;
   width: 44%;
-  box-shadow: 0 10px 35px #19231a25;
+  box-shadow: 0 10px 35px #29203820;
   border: 1px solid #fff9;
 }
 
@@ -985,9 +1005,9 @@ button {
   left: 23px;
   bottom: 20px;
   z-index: 3;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.07em;
-  background: #d3d9c8;
+  background: #e7def5;
   padding: 7px 10px;
 }
 
@@ -1014,8 +1034,8 @@ button {
 }
 
 .project-nike .project-art {
-  background: #0a1017;
-  color: #e3e7e1;
+  background: #171120;
+  color: #f4effb;
 }
 
 .nike-cover {
@@ -1029,8 +1049,8 @@ button {
 }
 
 .project-nike .project-art-label {
-  background: #0a1017;
-  color: #c7cfcf;
+  background: #171120;
+  color: #ded4ec;
 }
 
 .project-nike .project-open {
@@ -1054,7 +1074,7 @@ button {
 }
 
 .project-description > .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.12em;
 }
@@ -1075,7 +1095,8 @@ button {
   font-size: 13px;
   line-height: 1.8;
   max-width: 480px;
-  min-height: 71px;
+
+  min-height: 0;
 }
 
 .tags {
@@ -1086,8 +1107,8 @@ button {
 }
 
 .tags span {
-  font-size: 8px;
-  border: 1px solid #cdd1c5;
+  font-size: 11px;
+  border: 1px solid #d4cadd;
   border-radius: 20px;
   padding: 5px 10px;
   line-height: 1.4;
@@ -1102,10 +1123,10 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  border-top: 1px solid #cdd1c5;
+  border-top: 1px solid #d4cadd;
   padding-top: 22px;
   margin-top: 45px;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.9;
   max-width: 100%;
 }
@@ -1131,12 +1152,12 @@ button {
 }
 
 .judgment-title > .eyebrow {
-  color: #c6cabc;
+  color: #d6cbe7;
   margin-bottom: 33px;
 }
 
 .judgment-title .section-number {
-  color: #d9997a;
+  color: #c5aff8;
 }
 
 .judgment-title h2 {
@@ -1145,12 +1166,12 @@ button {
 }
 
 .judgment-title h2 em {
-  color: #dba385;
+  color: #c5aff8;
 }
 
 .judgment-copy > p {
-  color: #c0c7bb;
-  font-size: 13px;
+  color: #ded4ec;
+  font-size: 15px;
   margin-top: 19px;
   line-height: 1.9;
 }
@@ -1171,21 +1192,21 @@ button {
 .perspective-symbol > span {
   width: 50px;
   height: 50px;
-  border: 1px solid #8e9c85;
+  border: 1px solid #9f87c1;
   position: absolute;
   border-radius: 50%;
 }
 
 .perspective-symbol > span:nth-child(2) {
   left: 32px;
-  border-color: #dba385;
+  border-color: #c5aff8;
 }
 
 .perspective-symbol i {
   position: absolute;
   left: 47px;
   top: 24px;
-  background: #dba385;
+  background: #c5aff8;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -1196,14 +1217,18 @@ button {
   display: flex;
   align-items: center;
   gap: 11px;
-  border-top: 1px solid #596051;
+  border-top: 1px solid #645475;
   padding-top: 18px;
-  font-size: 9px;
-  color: #c1c7b8;
+  font-size: 15px;
+  color: #d6cbe7;
+
+  flex-wrap: wrap;
+
+  row-gap: 12px;
 }
 
 .judgment-equation strong {
-  color: #e0ad90;
+  color: #c5aff8;
   font-weight: 500;
 }
 
@@ -1212,56 +1237,6 @@ button {
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;
   gap: 13%;
-}
-
-.about-monogram {
-  width: 100%;
-  max-width: 345px;
-  aspect-ratio: 1.1;
-  margin-top: 40px;
-  border: 1px solid var(--line);
-  position: relative;
-  overflow: hidden;
-  background: #eee8dd;
-}
-
-.about-monogram::before,
-.about-monogram::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #c8baa9;
-  inset: 27px auto 27px 25px;
-  width: 11px;
-  border-right: 0;
-}
-
-.about-monogram::after {
-  left: auto;
-  right: 25px;
-  border-left: 0;
-  border-right: 1px solid #c8baa9;
-}
-
-.about-monogram > span:first-child {
-  position: absolute;
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--accent);
-  font-size: 270px;
-  line-height: 1;
-  left: 25%;
-  top: -24px;
-  transform: rotate(-10deg);
-}
-
-.monogram-detail {
-  position: absolute;
-  bottom: 25px;
-  right: 35px;
-  font-size: 8px;
-  line-height: 1.4;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
 }
 
 .about-name {
@@ -1275,7 +1250,7 @@ button {
 .about-name > span {
   display: block;
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -1285,7 +1260,7 @@ button {
 }
 
 .about-copy > p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
   margin-top: 19px;
 }
@@ -1305,7 +1280,7 @@ button {
 }
 
 .experience-tags span {
-  font-size: 9px;
+  font-size: 11px;
   border: 1px solid var(--line);
   padding: 7px 10px;
   line-height: 1.4;
@@ -1342,7 +1317,7 @@ button {
 }
 
 .process-grid p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.85;
   margin-top: 12px;
 }
@@ -1354,10 +1329,12 @@ button {
   border-top: 1px solid var(--line);
   margin-top: 40px;
   padding-top: 22px;
+
+  flex-wrap: wrap;
 }
 
 .process-bottom p {
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .process-bottom a {
@@ -1366,7 +1343,7 @@ button {
 
 /* Contact and footer */
 .contact-section {
-  background: var(--accent);
+  background: var(--dark);
   color: var(--paper);
 }
 
@@ -1392,14 +1369,16 @@ button {
 }
 
 .contact-section h2 em {
-  color: #f2ccad;
+  color: #c5aff8;
 }
 
 .contact-intro {
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.85;
   color: var(--paper);
   margin-top: 26px;
+
+  max-width: 490px;
 }
 
 .contact-section .button {
@@ -1407,13 +1386,13 @@ button {
 }
 
 .contact-email {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--paper);
   margin-top: 19px;
 }
 
 .contact-email a {
-  border-bottom: 1px solid #efc4af7a;
+  border-bottom: 1px solid #b9a3db99;
   padding-bottom: 3px;
 }
 
@@ -1422,7 +1401,7 @@ button {
 }
 
 .contact-note {
-  border-top: 1px solid #dc9b7f;
+  border-top: 1px solid #6f5b87;
   padding-top: 25px;
   position: relative;
 }
@@ -1433,7 +1412,7 @@ button {
   right: 0;
   font-size: 39px;
   font-weight: 300;
-  color: #edc4aa;
+  color: #c5aff8;
 }
 
 .contact-note h3 {
@@ -1445,8 +1424,9 @@ button {
 
 .contact-note ul {
   margin-top: 25px;
-  font-size: 12px;
-  color: var(--paper);
+  font-size: 15px;
+
+  color: var(--on-dark);
 }
 
 .contact-note li {
@@ -1458,32 +1438,36 @@ button {
 
 .contact-note li::before {
   content: "—";
-  color: #e8b99e;
+  color: #c5aff8;
 }
 
 .contact-note > p {
-  color: var(--paper);
-  font-size: 11px;
+  color: var(--on-dark);
+  font-size: 15px;
   line-height: 1.85;
   margin-top: 26px;
 }
 
 .contact-signature {
   margin-top: 28px;
-  border-top: 1px solid #dc9b7f;
+  border-top: 1px solid #6f5b87;
   padding-top: 20px;
 }
 
 .contact-signature > span {
   font-family: var(--serif);
-  font-style: italic;
+
+  font-style: normal;
   font-size: 32px;
   line-height: 1;
+
+  letter-spacing: -0.04em;
 }
 
 .contact-signature > p {
-  font-size: 9px;
-  color: var(--paper);
+  font-size: 13px;
+
+  color: var(--on-dark);
   margin-top: 9px;
 }
 
@@ -1493,13 +1477,14 @@ button {
 
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+
+  grid-template-columns: 1fr 0.9fr 1.2fr;
   gap: 30px;
   align-items: start;
 }
 
 .footer-top > div > p {
-  font-size: 11px;
+  font-size: 15px;
   margin-top: 18px;
   line-height: 1.7;
 }
@@ -1508,7 +1493,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px 25px;
-  font-size: 11px;
+  font-size: 15px;
   padding-top: 8px;
 }
 
@@ -1517,7 +1502,7 @@ button {
 }
 
 .footer-email {
-  font-size: 12px;
+  font-size: 15px;
   justify-self: end;
   padding-top: 8px;
 }
@@ -1529,7 +1514,7 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 9px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1539,7 +1524,7 @@ button {
 }
 
 .back-link {
-  font-size: 11px;
+  font-size: 13px;
   display: inline-flex;
   margin-bottom: 45px;
   color: var(--muted);
@@ -1551,19 +1536,21 @@ button {
 
 .case-hero > .eyebrow {
   color: var(--accent);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .case-hero h1 {
   max-width: 1000px;
-  font-size: clamp(64px, 7.4vw, 108px);
+
+  font-size: clamp(58px, 7vw, 100px);
   margin-top: 25px;
   line-height: 1;
 }
 
 .case-summary {
-  font-size: 17px;
-  max-width: 770px;
+  font-size: 18px;
+
+  max-width: 850px;
   line-height: 1.8;
   margin-top: 26px;
 }
@@ -1577,7 +1564,7 @@ button {
 }
 
 .case-actions > span {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -1591,25 +1578,25 @@ button {
 }
 
 .case-meta .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
   margin-bottom: 7px;
 }
 
 .case-meta p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--ink);
 }
 
 .case-disclosure {
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 20px;
   line-height: 1.8;
 }
 
 .case-banner {
   padding: 50px 0;
-  background: #d5dacd;
+  background: #e7def5;
 }
 
 .case-banner > .container {
@@ -1617,7 +1604,7 @@ button {
 }
 
 .case-banner-nike {
-  background: #151c22;
+  background: #21192c;
 }
 
 .case-banner-nike img {
@@ -1636,7 +1623,7 @@ button {
 
 .case-report-pair img {
   width: 100%;
-  box-shadow: 0 15px 35px #18241b20;
+  box-shadow: 0 15px 35px #29203820;
 }
 
 .case-report-pair img:first-child {
@@ -1666,22 +1653,24 @@ button {
   margin-top: 30px;
   padding: 24px;
   border: 1px solid var(--line);
-  background: #f0eee5;
+  background: #f0ecf6;
+
+  border-radius: 6px;
 }
 
 .scope-note .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--accent);
 }
 
 .scope-note p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.85;
   margin-top: 11px;
 }
 
 .case-findings-section {
-  background: #eaece4;
+  background: #f0ecf6;
 }
 
 .case-findings-section h2 {
@@ -1700,7 +1689,7 @@ button {
   font-size: 36px;
   line-height: 1;
   color: var(--accent);
-  border-top: 1px solid #cdd1c5;
+  border-top: 1px solid #d4cadd;
   padding-top: 22px;
   display: flex;
   align-items: center;
@@ -1710,7 +1699,7 @@ button {
 
 .finding-index span {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   line-height: 1.7;
@@ -1722,7 +1711,7 @@ button {
 }
 
 .findings-grid p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   margin-top: 15px;
 }
@@ -1741,8 +1730,10 @@ button {
 .report-image-link {
   display: block;
   border: 1px solid var(--line);
-  background: #e7e9e1;
+  background: #eae4f2;
   padding: 24px;
+
+  border-radius: 8px;
 }
 
 .report-image-link img {
@@ -1755,7 +1746,7 @@ button {
   align-items: center;
   justify-content: flex-end;
   gap: 15px;
-  font-size: 10px;
+  font-size: 15px;
   margin-top: 14px;
 }
 
@@ -1764,7 +1755,7 @@ button {
 }
 
 .visual-gallery figcaption {
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.85;
   max-width: 800px;
   margin-top: 17px;
@@ -1787,7 +1778,7 @@ button {
 }
 
 .recommendations-section {
-  background: #ece9df;
+  background: #f0ecf6;
 }
 
 .deliverables-list {
@@ -1797,10 +1788,10 @@ button {
 .deliverables-list li {
   display: flex;
   gap: 12px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   padding-block: 12px;
-  border-top: 1px solid #d5d1c3;
+  border-top: 1px solid #d4cadd;
 }
 
 .deliverables-list svg {
@@ -1812,7 +1803,7 @@ button {
 
 .recommendations-list article {
   padding-bottom: 27px;
-  border-bottom: 1px solid #d5d1c3;
+  border-bottom: 1px solid #d4cadd;
 }
 
 .recommendations-list article + article {
@@ -1820,7 +1811,7 @@ button {
 }
 
 .recommendations-list .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--accent);
 }
 
@@ -1830,7 +1821,7 @@ button {
 }
 
 .recommendations-list p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   margin-top: 12px;
 }
@@ -1853,9 +1844,11 @@ button {
 }
 
 .acceptance-card {
-  border: 1px solid #c9cdbf;
+  border: 1px solid #d4cadd;
   padding: 35px;
   background: var(--white);
+
+  border-radius: 8px;
 }
 
 .acceptance-top {
@@ -1868,12 +1861,12 @@ button {
 }
 
 .acceptance-top .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .acceptance-top > span:last-child {
-  font-size: 9px;
-  border: 1px solid #d5bcaa;
+  font-size: 11px;
+  border: 1px solid #cdbdeb;
   padding: 3px 10px;
   color: var(--accent);
 }
@@ -1885,7 +1878,7 @@ button {
 }
 
 .acceptance-card h4 {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 24px 0 15px;
@@ -1899,20 +1892,20 @@ button {
   counter-increment: criteria;
   display: flex;
   gap: 13px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
   padding-block: 8px;
 }
 
 .acceptance-card li::before {
   content: "0" counter(criteria);
-  font-size: 9px;
+  font-size: 15px;
   color: var(--accent);
   padding-top: 2px;
 }
 
 .acceptance-note {
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
   margin-top: 24px;
   padding-top: 18px;
@@ -1928,14 +1921,14 @@ button {
 }
 
 .outcome-note > .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   align-items: flex-start;
   padding-top: 5px;
   color: var(--accent);
 }
 
 .outcome-note > p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -1947,7 +1940,7 @@ button {
 
 .case-next {
   border-top: 1px solid var(--line);
-  background: #eaece4;
+  background: #f0ecf6;
 }
 
 .case-next-grid {
@@ -1963,11 +1956,11 @@ button {
 
 .next-project {
   padding: 30px 0;
-  border-block: 1px solid #cdd1c5;
+  border-block: 1px solid #d4cadd;
 }
 
 .next-project .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 
@@ -1981,7 +1974,7 @@ button {
 }
 
 .next-project p {
-  font-size: 14px;
+  font-size: 15px;
   max-width: 300px;
   margin-top: 13px;
 }
@@ -2016,6 +2009,299 @@ button {
   transform: none;
 }
 
+/* Refined surfaces and engagement details */
+.button,
+.nav-contact,
+.menu-toggle {
+  border-radius: 4px;
+}
+.brand-dot {
+  color: var(--accent);
+}
+.services-grid .service-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.service-card li::before {
+  top: 16px;
+}
+.service-card-top {
+  margin-bottom: 26px;
+}
+.service-card h3 {
+  font-weight: 550;
+}
+.engagement-section {
+  margin-top: 40px;
+  padding: 38px;
+  background: var(--accent-light);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 9%;
+}
+.engagement-intro > .eyebrow {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.engagement-intro h3 {
+  font-family: var(--serif);
+  font-size: 38px;
+  line-height: 1.1;
+}
+.engagement-intro > p:not(.eyebrow) {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.engagement-intro .text-link {
+  margin-top: 23px;
+}
+.engagement-options li {
+  display: flex;
+  gap: 20px;
+  padding-block: 20px;
+  border-top: 1px solid #cdbdeb;
+}
+.engagement-options li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.engagement-options li:last-child {
+  padding-bottom: 0;
+}
+.engagement-options li > span {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.engagement-options h4 {
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.engagement-options p {
+  font-size: 15px;
+  line-height: 1.75;
+  margin-top: 7px;
+}
+.project-description > p:not(.eyebrow) {
+  margin-top: 14px;
+  line-height: 1.85;
+}
+.project-highlights {
+  margin-top: 23px;
+  display: grid;
+  gap: 9px;
+}
+.project-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.project-highlights svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+.project-art-label {
+  max-width: calc(100% - 82px);
+  line-height: 1.5;
+}
+.project-description .text-link {
+  margin-top: 25px;
+}
+.perspective-map {
+  max-width: 390px;
+  margin-top: 35px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.perspective-map-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.perspective-map-header .eyebrow {
+  font-size: 10px;
+  max-width: 200px;
+  color: var(--accent);
+}
+.perspective-map-header > svg {
+  color: var(--accent);
+  width: 18px;
+}
+.perspective-map ol {
+  padding-block: 25px;
+}
+.perspective-map li {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding-block: 22px;
+}
+.perspective-map li::after {
+  content: "";
+  position: absolute;
+  top: 47px;
+  bottom: -23px;
+  left: 14px;
+  width: 1px;
+  background: #baa4db;
+}
+.perspective-map li:last-child::after {
+  display: none;
+}
+.map-node {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #bca5dc;
+  border-radius: 50%;
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.perspective-map li:nth-child(2) .map-node {
+  border: 7px solid var(--lavender);
+}
+.perspective-map li:last-child .map-node {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lavender-light);
+  display: grid;
+  place-items: center;
+}
+.map-node svg {
+  width: 16px;
+  height: 16px;
+}
+.perspective-map .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.perspective-map li p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 5px;
+  color: var(--ink);
+}
+.map-caption {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.about-copy > .education-copy {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.about-copy > .experience-disclosure {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.about-copy strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.contact-grid {
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10%;
+}
+.contact-section .eyebrow,
+.contact-section .section-number {
+  color: var(--lavender-light);
+}
+.contact-signature > span {
+  color: var(--paper);
+}
+.case-snapshot {
+  margin-top: 35px;
+  padding: 28px 30px;
+  background: var(--accent-light);
+  border: 1px solid #dacdf2;
+  border-radius: 8px;
+}
+.case-snapshot > .eyebrow {
+  color: var(--accent);
+  margin-bottom: 23px;
+}
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 0;
+}
+.snapshot-grid-four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.snapshot-grid > div + div {
+  border-left: 1px solid #cbbce5;
+  padding-left: 28px;
+}
+.snapshot-grid dt {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.snapshot-grid dt > span {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--accent);
+  font-size: 47px;
+  line-height: 1;
+  margin-bottom: 13px;
+}
+.snapshot-grid dd {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.validation-metrics {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 10%;
+  margin-top: 55px;
+  padding-top: 35px;
+  border-top: 1px solid var(--line);
+}
+.validation-metrics h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  margin-top: 16px;
+}
+.validation-metrics > div > p:not(.eyebrow) {
+  font-size: 15px;
+  margin-top: 17px;
+  line-height: 1.8;
+}
+.validation-metrics li + li {
+  margin-top: 23px;
+}
+.validation-metrics h4 {
+  font-size: 16px;
+  font-weight: 550;
+}
+.validation-metrics li p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+
 @media (min-width: 1500px) {
   .hero {
     padding-block: 95px;
@@ -2047,6 +2333,8 @@ button {
 
   .composition-caption {
     top: 635px;
+
+    font-size: 11px;
   }
 }
 
@@ -2069,8 +2357,9 @@ button {
   }
 
   .hero-description {
-    font-size: 13px;
-    max-width: 360px;
+    font-size: 17px;
+
+    max-width: 450px;
   }
 
   .hero-actions {
@@ -2080,7 +2369,7 @@ button {
   .button {
     gap: 20px;
     padding: 15px 17px;
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .button-text {
@@ -2088,7 +2377,7 @@ button {
   }
 
   .hero-signoff {
-    font-size: 9px;
+    font-size: 13px;
   }
 
   .analysis-composition {
@@ -2126,7 +2415,8 @@ button {
 
   .composition-caption {
     top: 587px;
-    font-size: 7px;
+
+    font-size: 11px;
   }
 
   .audience-strip p {
@@ -2134,7 +2424,7 @@ button {
   }
 
   .audience-strip li {
-    font-size: 10px;
+    font-size: 15px;
   }
 
   .section {
@@ -2151,40 +2441,45 @@ button {
 
   .service-card h3 {
     font-size: 21px;
+
+    min-height: 64px;
   }
 
   .service-card > p {
-    font-size: 12px;
-    min-height: 90px;
+    font-size: 15px;
+
+    min-height: 108px;
   }
 
   .service-card ul {
-    font-size: 10px;
+    font-size: 15px;
   }
 
   .service-deliverable p {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .project-art {
     height: 310px;
+
+    border-radius: 8px;
   }
 
   .art-meta {
     left: 18px;
     right: 18px;
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .project-art-label {
     left: 15px;
-    font-size: 7px;
+    font-size: 11px;
     max-width: 78%;
     bottom: 18px;
   }
 
   .project-description > p:not(.eyebrow) {
-    min-height: 93px;
+    min-height: 0;
   }
 
   .judgment-grid {
@@ -2200,12 +2495,16 @@ button {
   }
 
   .judgment-copy > p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .judgment-equation {
     gap: 8px;
-    font-size: 8px;
+    font-size: 15px;
+
+    flex-wrap: wrap;
+
+    row-gap: 12px;
   }
 
   .about-grid {
@@ -2214,13 +2513,8 @@ button {
   }
 
   .about-aside > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     gap: 9px;
-  }
-
-  .about-monogram > span:first-child {
-    font-size: 245px;
-    top: -20px;
   }
 
   .about-copy > .large-copy {
@@ -2228,7 +2522,7 @@ button {
   }
 
   .about-copy > p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .process-grid {
@@ -2240,7 +2534,7 @@ button {
   }
 
   .process-grid p {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .contact-grid {
@@ -2256,15 +2550,17 @@ button {
   }
 
   .contact-note ul {
-    font-size: 11px;
+    font-size: 15px;
+
+    color: var(--on-dark);
   }
 
   .footer-top {
-    grid-template-columns: 1fr 0.9fr 1.1fr;
+    grid-template-columns: 1fr 0.9fr 1.2fr;
   }
 
   .footer-email {
-    font-size: 11px;
+    font-size: 15px;
   }
 }
 
@@ -2317,7 +2613,7 @@ button {
     border: 1px solid var(--line);
     padding: 10px 12px;
     min-height: 42px;
-    font-size: 11px;
+    font-size: 15px;
     cursor: pointer;
   }
 
@@ -2338,7 +2634,7 @@ button {
   }
 
   .nav-bar nav a {
-    font-size: 12px;
+    font-size: 15px;
     padding: 13px 0;
   }
 
@@ -2359,14 +2655,15 @@ button {
   }
 
   .hero-copy > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     margin-bottom: 28px;
     gap: 9px;
   }
 
   .hero-description {
-    font-size: 14px;
-    max-width: 430px;
+    font-size: 17px;
+
+    max-width: 450px;
     margin-top: 27px;
   }
 
@@ -2375,7 +2672,7 @@ button {
   }
 
   .button {
-    font-size: 12px;
+    font-size: 15px;
     padding: 16px 20px;
     min-height: 52px;
     gap: 28px;
@@ -2386,7 +2683,7 @@ button {
   }
 
   .hero-signoff {
-    font-size: 10px;
+    font-size: 13px;
     margin-top: 23px;
   }
 
@@ -2440,7 +2737,7 @@ button {
   }
 
   .sample-bottom {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .finding-note {
@@ -2460,11 +2757,11 @@ button {
 
   .note-top .eyebrow,
   .priority-tag {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .note-bottom {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .handoff-note {
@@ -2475,7 +2772,7 @@ button {
   }
 
   .handoff-note .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .handoff-note p:not(.eyebrow) {
@@ -2484,7 +2781,8 @@ button {
 
   .composition-caption {
     top: 632px;
-    font-size: 8px;
+
+    font-size: 11px;
   }
 
   .audience-strip > .container {
@@ -2495,7 +2793,7 @@ button {
   .audience-strip p {
     border: 0;
     padding: 0;
-    font-size: 11px;
+    font-size: 15px;
     min-width: 0;
   }
 
@@ -2515,7 +2813,7 @@ button {
   }
 
   .audience-strip li {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .section-heading {
@@ -2531,17 +2829,20 @@ button {
   }
 
   .section-heading-row h2 {
-    max-width: 530px;
+    max-width: 720px;
   }
 
   .section-heading-row > p {
-    font-size: 13px;
-    max-width: 420px;
+    font-size: 16px;
+
+    max-width: 345px;
     margin-top: 20px;
+
+    flex: 0 0 31%;
   }
 
   .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     gap: 12px;
   }
 
@@ -2551,6 +2852,10 @@ button {
 
   .services-grid {
     grid-template-columns: 1fr;
+
+    border-block: 0;
+
+    gap: 20px;
   }
 
   .service-card,
@@ -2570,19 +2875,21 @@ button {
 
   .service-card h3 {
     font-size: 27px;
-    min-height: 0;
+
+    min-height: 64px;
     max-width: 340px;
   }
 
   .service-card > p {
-    font-size: 13px;
+    font-size: 15px;
     max-width: 420px;
-    min-height: 0;
+
+    min-height: 108px;
     margin: 15px 0 17px;
   }
 
   .service-card ul {
-    font-size: 12px;
+    font-size: 15px;
     max-width: 430px;
     margin-bottom: 22px;
   }
@@ -2592,16 +2899,16 @@ button {
   }
 
   .service-deliverable p {
-    font-size: 12px;
+    font-size: 15px;
     max-width: 380px;
   }
 
   .service-deliverable .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .section-footnote {
-    font-size: 10px;
+    font-size: 13px;
     line-height: 1.85;
   }
 
@@ -2612,10 +2919,12 @@ button {
 
   .project-art {
     height: 370px;
+
+    border-radius: 8px;
   }
 
   .art-meta {
-    font-size: 8px;
+    font-size: 11px;
     left: 23px;
     right: 23px;
   }
@@ -2644,7 +2953,7 @@ button {
   }
 
   .project-art-label {
-    font-size: 8px;
+    font-size: 11px;
     left: 18px;
     bottom: 20px;
   }
@@ -2663,7 +2972,7 @@ button {
   }
 
   .project-description > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .tags {
@@ -2671,7 +2980,7 @@ button {
   }
 
   .tags span {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .project-description .text-link {
@@ -2679,7 +2988,7 @@ button {
   }
 
   .portfolio-disclosure {
-    font-size: 10px;
+    font-size: 13px;
     margin-top: 35px;
   }
 
@@ -2710,13 +3019,16 @@ button {
   }
 
   .judgment-copy > p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .judgment-equation {
-    font-size: 10px;
+    font-size: 15px;
     gap: 11px;
+
     flex-wrap: wrap;
+
+    row-gap: 12px;
   }
 
   .about-grid {
@@ -2725,27 +3037,7 @@ button {
   }
 
   .about-aside > .eyebrow {
-    font-size: 9px;
-  }
-
-  .about-monogram {
-    max-width: none;
-    width: 100%;
-    height: 220px;
-    aspect-ratio: auto;
-    margin-top: 28px;
-  }
-
-  .about-monogram > span:first-child {
-    font-size: 290px;
-    left: 30%;
-    top: -93px;
-  }
-
-  .monogram-detail {
-    bottom: 28px;
-    right: 40px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .about-name {
@@ -2754,7 +3046,7 @@ button {
   }
 
   .about-name > span {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .about-copy h2 {
@@ -2766,7 +3058,7 @@ button {
   }
 
   .about-copy > p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .experience-tags {
@@ -2774,7 +3066,7 @@ button {
   }
 
   .experience-tags span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .process-grid {
@@ -2788,7 +3080,7 @@ button {
   }
 
   .process-grid p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .process-bottom {
@@ -2797,7 +3089,7 @@ button {
   }
 
   .process-bottom p {
-    font-size: 11px;
+    font-size: 15px;
     flex: 1;
   }
 
@@ -2817,8 +3109,10 @@ button {
   }
 
   .contact-intro {
-    font-size: 13px;
+    font-size: 17px;
     margin-top: 24px;
+
+    max-width: 490px;
   }
 
   .contact-note {
@@ -2830,41 +3124,47 @@ button {
   }
 
   .contact-note ul {
-    font-size: 12px;
+    font-size: 15px;
+
+    color: var(--on-dark);
   }
 
   .contact-note > p {
-    font-size: 12px;
+    font-size: 15px;
+
+    color: var(--on-dark);
   }
 
   .contact-signature > p {
-    font-size: 10px;
+    font-size: 13px;
+
+    color: var(--on-dark);
   }
 
   .footer-top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 0.9fr 1.2fr;
     gap: 30px;
   }
 
   .footer-email {
     grid-column: 1/-1;
     justify-self: start;
-    font-size: 12px;
+    font-size: 15px;
     padding: 0;
   }
 
   .footer-top nav {
-    font-size: 11px;
+    font-size: 15px;
     gap: 14px 20px;
   }
 
   .footer-top > div > p {
-    font-size: 10px;
+    font-size: 15px;
   }
 
   .footer-bottom {
     flex-wrap: wrap;
-    font-size: 9px;
+    font-size: 13px;
     margin-top: 30px;
     gap: 12px;
   }
@@ -2888,17 +3188,19 @@ button {
   }
 
   .case-hero > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .case-hero h1 {
-    font-size: clamp(58px, 10vw, 82px);
+    font-size: clamp(58px, 7vw, 100px);
     margin-top: 20px;
   }
 
   .case-summary {
-    font-size: 15px;
+    font-size: 18px;
     margin-top: 23px;
+
+    max-width: 850px;
   }
 
   .case-actions {
@@ -2923,11 +3225,11 @@ button {
   }
 
   .case-meta p {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .case-disclosure {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .case-banner {
@@ -2955,6 +3257,8 @@ button {
   .scope-note {
     padding: 20px;
     margin-top: 24px;
+
+    border-radius: 6px;
   }
 
   .findings-grid {
@@ -2968,7 +3272,7 @@ button {
   }
 
   .finding-index span {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .findings-grid h3 {
@@ -2977,7 +3281,7 @@ button {
   }
 
   .findings-grid p {
-    font-size: 13px;
+    font-size: 15px;
     margin-top: 13px;
   }
 
@@ -2997,10 +3301,12 @@ button {
 
   .report-image-link {
     padding: 13px;
+
+    border-radius: 8px;
   }
 
   .report-image-link > span {
-    font-size: 10px;
+    font-size: 15px;
     margin-top: 10px;
   }
 
@@ -3009,7 +3315,7 @@ button {
   }
 
   .visual-gallery figcaption {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .deliverables-list {
@@ -3021,7 +3327,7 @@ button {
   }
 
   .recommendations-list p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .handoff-section {
@@ -3035,6 +3341,8 @@ button {
 
   .acceptance-card {
     padding: 24px;
+
+    border-radius: 8px;
   }
 
   .acceptance-card h3 {
@@ -3042,7 +3350,7 @@ button {
   }
 
   .acceptance-card li {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .outcome-note {
@@ -3084,7 +3392,7 @@ button {
   }
 
   .hero-actions .button {
-    font-size: 11px;
+    font-size: 15px;
     gap: 17px;
   }
 
@@ -3093,7 +3401,7 @@ button {
   }
 
   .composition-topline .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .review-window {
@@ -3101,7 +3409,7 @@ button {
   }
 
   .review-window-bar {
-    font-size: 7px;
+    font-size: 9px;
     padding-inline: 11px;
   }
 
@@ -3124,7 +3432,7 @@ button {
   }
 
   .sample-bottom {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .finding-note {
@@ -3147,7 +3455,7 @@ button {
 
   .priority-tag,
   .note-top .eyebrow {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .handoff-note {
@@ -3157,7 +3465,7 @@ button {
   }
 
   .handoff-note .eyebrow {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .handoff-note p:not(.eyebrow) {
@@ -3166,15 +3474,18 @@ button {
 
   .composition-caption {
     top: 574px;
-    font-size: 7px;
+
+    font-size: 11px;
   }
 
   .project-art {
     height: 290px;
+
+    border-radius: 8px;
   }
 
   .project-art-label {
-    font-size: 7px;
+    font-size: 11px;
     max-width: 76%;
     left: 11px;
   }
@@ -3213,7 +3524,7 @@ button {
   }
 
   .process-grid p {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .contact-section h2 {
@@ -3221,21 +3532,27 @@ button {
   }
 
   .contact-note li {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .judgment-equation {
     gap: 8px;
-    font-size: 8px;
+    font-size: 15px;
+
+    flex-wrap: wrap;
+
+    row-gap: 12px;
   }
 
   .footer-top {
     gap: 24px;
+
+    grid-template-columns: 1fr 0.9fr 1.2fr;
   }
 
   .footer-top nav {
     gap: 13px;
-    font-size: 10px;
+    font-size: 15px;
   }
 }
 
@@ -3254,5 +3571,290 @@ button {
   .will-reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Keep the larger reading scale comfortable on narrower screens. */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .audience-strip ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+  }
+  .audience-strip li {
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .service-deliverable {
+    min-height: 0;
+  }
+  .brand-description {
+    display: none;
+  }
+  .hero {
+    gap: 4%;
+  }
+  .hero-actions {
+    gap: 15px;
+  }
+  .hero-actions .button {
+    font-size: 14px;
+    gap: 16px;
+    padding-inline: 15px;
+  }
+  .hero-actions .button-text {
+    padding-inline: 0;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .services-grid .service-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .service-card-top {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+  }
+  .service-card h3 {
+    grid-column: 1;
+    min-height: 0;
+    font-size: 27px;
+  }
+  .service-card > p {
+    grid-column: 1;
+    min-height: 0;
+  }
+  .service-card ul {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+  .service-deliverable {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+  }
+  .service-deliverable p {
+    max-width: none;
+    margin-top: 0;
+  }
+  .section-heading-row {
+    align-items: flex-start;
+  }
+  .section-heading-row h2 {
+    font-size: 43px;
+  }
+  .engagement-section {
+    gap: 6%;
+    padding: 30px;
+  }
+  .engagement-intro h3 {
+    font-size: 34px;
+  }
+  .about-grid {
+    gap: 6%;
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .perspective-map {
+    padding: 20px;
+  }
+  .perspective-map li {
+    gap: 12px;
+  }
+  .perspective-map li p {
+    font-size: 14px;
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-email {
+    justify-self: start;
+    grid-column: 1 / -1;
+  }
+  .snapshot-grid-four {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 26px;
+  }
+  .snapshot-grid-four > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .hero-actions {
+    gap: 16px;
+  }
+  .hero-actions .button {
+    font-size: 14px;
+    gap: 18px;
+    padding-inline: 17px;
+  }
+  .hero-actions .button-text {
+    padding-inline: 0;
+  }
+  .services-grid .service-card {
+    padding: 27px 23px;
+  }
+  .service-card h3,
+  .service-card > p {
+    min-height: 0;
+  }
+  .service-card h3 {
+    max-width: 340px;
+  }
+  .engagement-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 28px 24px;
+    margin-top: 28px;
+  }
+  .engagement-intro h3 {
+    font-size: 36px;
+  }
+  .engagement-options li {
+    gap: 15px;
+  }
+  .engagement-options h4 {
+    font-size: 17px;
+  }
+  .project-description h3 {
+    font-size: 32px;
+  }
+  .project-art-label {
+    font-size: 10px;
+    max-width: calc(100% - 72px);
+    padding: 6px 8px;
+    left: 15px;
+  }
+  .perspective-map {
+    max-width: none;
+    margin-top: 27px;
+    padding: 26px;
+  }
+  .perspective-map ol {
+    display: grid;
+    gap: 0;
+    padding-block: 13px;
+  }
+  .perspective-map li p {
+    font-size: 16px;
+  }
+  .about-name {
+    font-family: var(--sans);
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .contact-section h2 {
+    font-size: clamp(59px, 11vw, 80px);
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-top nav {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .footer-bottom > span:nth-child(2) {
+    font-size: 12px;
+  }
+  .case-snapshot {
+    padding: 24px 20px;
+    margin-top: 28px;
+  }
+  .snapshot-grid {
+    gap: 13px;
+  }
+  .snapshot-grid > div + div {
+    padding-left: 13px;
+  }
+  .snapshot-grid dt {
+    font-size: 14px;
+  }
+  .snapshot-grid dt > span {
+    font-size: 39px;
+  }
+  .snapshot-grid dd {
+    font-size: 13px;
+  }
+  .snapshot-grid-four {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 18px;
+  }
+  .snapshot-grid-four > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .validation-metrics {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    margin-top: 36px;
+  }
+  .validation-metrics h3 {
+    font-size: 32px;
+  }
+  .finding-index {
+    gap: 15px;
+  }
+  .case-actions {
+    gap: 16px 25px;
+  }
+  .case-meta {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 390px) {
+  .hero-copy > .eyebrow {
+    font-size: 10px;
+  }
+  .hero-actions .button {
+    font-size: 13px;
+    gap: 14px;
+    padding-inline: 14px;
+  }
+  .hero-actions .button-text {
+    padding-inline: 0;
+  }
+  .perspective-map {
+    padding: 22px;
+  }
+  .snapshot-grid:not(.snapshot-grid-four) {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .snapshot-grid:not(.snapshot-grid-four) > div {
+    border-left: 0;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .snapshot-grid:not(.snapshot-grid-four) > div + div {
+    border-top: 1px solid #cbbce5;
+    padding-top: 19px;
+  }
+  .snapshot-grid:not(.snapshot-grid-four) dt {
+    font-size: 15px;
+  }
+  .snapshot-grid:not(.snapshot-grid-four) dd {
+    margin-top: 0;
+    font-size: 14px;
+  }
+  .snapshot-grid dt > span {
+    font-size: 35px;
+    margin-bottom: 7px;
+  }
+}
+
+@media (max-width: 760px) {
+  .service-deliverable {
+    min-height: 0;
   }
 }

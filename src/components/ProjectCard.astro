@@ -67,11 +67,14 @@ const { project: p } = Astro.props;
         </span>
       </h3>
       <p>{p.short}</p>
-      <div class="tags">
-        {p.tags.map((tag) => (
-          <span>{tag}</span>
+      <ul class="project-highlights" aria-label="Review highlights">
+        {p.summaryPoints.map((point) => (
+          <li>
+            <Icon name="check" />
+            {point}
+          </li>
         ))}
-      </div>
+      </ul>
       <span class="text-link">
         Explore the case study <Icon />
       </span>

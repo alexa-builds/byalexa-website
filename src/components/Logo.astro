@@ -33,7 +33,7 @@ const { footer = false } = Astro.props;
     />
   </svg>
   <span>
-    {site.name}
+    {site.name.replace(/\.$/, "")}
     <span class="brand-dot">.</span>
   </span>
 </a>

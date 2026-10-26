@@ -28,9 +28,9 @@ import { projects } from "../data/projects";
         </em>
       </h1>
       <p class="hero-description">
-        I help digital product teams uncover functional issues, make sense of
-        user friction, and turn findings into requirements developers can act
-        on.
+        I help digital product teams find functional issues, understand user
+        friction, and turn findings into practical recommendations and
+        developer-ready requirements.
       </p>
       <div class="hero-actions">
         <Button href="#contact" icon="diagonal">
@@ -46,6 +46,7 @@ import { projects } from "../data/projects";
     </div>
     <div
       class="analysis-composition"
+      role="img"
       aria-label="An illustrative review workflow, from observation to developer-ready recommendation"
     >
       <div class="composition-topline">
@@ -147,56 +148,101 @@ import { projects } from "../data/projects";
     <SectionHeading
       number="01"
       label="How I can help"
-      title="Find the issue. See the opportunity."
-      text="A focused review of your product, with the context and clarity to decide what happens next."
+      title="Know what to fix. And what to improve."
+      text="Three connected services. Clear evidence, product context, and a practical handoff for your team."
     />
     <div class="services-grid">
       <ServiceCard
         number="01"
         title="Functional QA Testing"
-        lead="Know where the experience breaks before the issue becomes someone else’s problem."
+        lead="Find the functional issues that interrupt a user’s task, and give your team the detail to investigate them."
         includes={[
           "Manual testing of agreed features and journeys",
-          "Reproduction steps and annotated evidence",
-          "Severity assessment and clear user impact",
+          "Expected vs. actual behavior and reproduction steps",
+          "Severity, user impact, and annotated screenshots",
         ]}
-        deliverable="A structured bug report your team can investigate and retest."
+        deliverable="Structured bug reports with evidence, clear priorities, and acceptance conditions for retesting."
       />
       <ServiceCard
         number="02"
         title="Product & UX Audits"
-        lead="Look beyond whether a feature works to understand how the whole journey feels."
+        lead="Understand where users may lose confidence, miss information, or struggle to move through your product."
         includes={[
           "Independent review of selected user journeys",
-          "Usability friction and unclear product behavior",
-          "Evidence-led opportunities for improvement",
+          "Confusing interactions and usability friction",
+          "Improvement opportunities grounded in the review",
         ]}
-        deliverable="A prioritized review that separates observations from proposed improvements."
+        deliverable="An actionable audit with documented observations, their implications for users, and prioritized improvement proposals."
       />
       <ServiceCard
         number="03"
         title="Developer-Ready Requirements"
-        lead="Close the gap between “this could be better” and a change your team can build."
+        lead="Turn a finding or improvement idea into a clear development task, with the product decisions made explicit."
         includes={[
           "Findings translated into practical recommendations",
           "User stories and testable acceptance criteria",
           "Dependencies and open product decisions",
         ]}
-        deliverable="A clear development handoff, with priorities and acceptance conditions."
+        deliverable="A prioritized development handoff with user stories, acceptance criteria, dependencies, and decisions to resolve."
       />
     </div>
-    <p class="section-footnote">
-      A focused feature review or a broader user journey. We agree the scope
-      before the work begins.
-    </p>
+    <div class="engagement-section" data-reveal>
+      <div class="engagement-intro">
+        <p class="eyebrow">Ways to work together</p>
+        <h3>
+          Start with the part
+          <br />
+          that matters most.
+        </h3>
+        <p>
+          We agree the scope and deliverables before work begins. The review
+          fits your product and the decision in front of you.
+        </p>
+        <a class="text-link" href="#contact">
+          Discuss the right scope <Icon />
+        </a>
+      </div>
+      <ol class="engagement-options">
+        <li>
+          <span>01</span>
+          <div>
+            <h4>One feature or workflow</h4>
+            <p>
+              A focused review of a specific interaction, release, or area of
+              concern.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h4>A selected user journey</h4>
+            <p>
+              Follow a task from start to finish to examine its behavior,
+              clarity, and points of friction.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h4>A broader product review</h4>
+            <p>
+              Combine functional QA and improvement opportunities across an
+              agreed set of product areas.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
   <section id="work" class="section work-section">
     <div class="container">
       <SectionHeading
         number="02"
         label="Selected work"
-        title="The thinking, made tangible."
-        text="Two independent studies. A closer look at the evidence, the decisions, and the deliverables."
+        title="Real findings. Practical recommendations."
+        text="See how a review becomes documented evidence, prioritized recommendations, and development requirements."
       />
       <div class="projects-grid">
         {projects.map((project) => (
@@ -269,13 +315,39 @@ import { projects } from "../data/projects";
       <p class="eyebrow">
         <span class="section-number">04</span>The person behind the review
       </p>
-      <div class="about-monogram" aria-hidden="true">
-        <span>a</span>
-        <span class="monogram-detail">
-          A different
-          <br />
-          point of view.
-        </span>
+      <div class="perspective-map">
+        <div class="perspective-map-header">
+          <span class="eyebrow">The business–product connection</span>
+          <Icon name="diagonal" />
+        </div>
+        <ol>
+          <li>
+            <span class="map-node" aria-hidden="true"></span>
+            <div>
+              <span class="eyebrow">Business context</span>
+              <p>Understand what matters.</p>
+            </div>
+          </li>
+          <li>
+            <span class="map-node" aria-hidden="true"></span>
+            <div>
+              <span class="eyebrow">Product experience</span>
+              <p>See where the friction is.</p>
+            </div>
+          </li>
+          <li>
+            <span class="map-node" aria-hidden="true">
+              <Icon name="check" />
+            </span>
+            <div>
+              <span class="eyebrow">Development clarity</span>
+              <p>Define what happens next.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="map-caption">
+          A direct connection from business needs to actionable requirements.
+        </p>
       </div>
       <p class="about-name">
         Alexa<span>Independent Product & QA Specialist</span>
@@ -288,20 +360,29 @@ import { projects } from "../data/projects";
         <em>An eye for the detail.</em>
       </h2>
       <p class="large-copy">
-        I’m Alexa. I bring the perspective of a Product Owner, Business Analyst,
-        and team leader to the details that shape a digital experience.
+        I’m Alexa. I connect business context, product detail, and clear
+        development requirements.
       </p>
       <p>
-        My background spans Big Data analysis, data analytics, and digital
-        product development in major international companies. I’ve worked with
-        stakeholders, developers, and cross-functional teams through Agile
-        delivery.
+        My background includes big data analysis and consulting at{" "}
+        <strong>McKinsey</strong>, and Product Ownership, business development,
+        digital product development, and team leadership at{" "}
+        <strong>Bosch</strong>, alongside earlier professional experience at{" "}
+        <strong>Amazon</strong>.
       </p>
       <p>
-        That experience shapes how I review a product: understand the context,
-        document what the evidence supports, and make the next decision easier.
-        You get structured findings and practical requirements, with a clear
-        distinction between an observed issue and an idea to explore.
+        Working with stakeholders and cross-functional teams in Agile
+        environments has taught me to connect business needs with development
+        execution. For your team, that means findings with context, priorities
+        you can discuss, and requirements you can act on.
+      </p>
+      <p class="education-copy">
+        I studied Finance & Accounting at Warsaw School of Economics and hold a
+        Master’s in Management from NOVA School of Business & Economics.
+      </p>
+      <p class="experience-disclosure">
+        Company names refer to prior professional experience, not clients or
+        endorsements of this independent service.
       </p>
       <div class="experience-tags">
         <span>Product Ownership</span>
@@ -318,7 +399,7 @@ import { projects } from "../data/projects";
       <SectionHeading
         number="05"
         label="How I work"
-        title="A clear process. Room for your day."
+        title="From your brief to a practical handoff."
         text="Focused work, clear communication, and no unnecessary meetings. Projects can run asynchronously through written updates."
       />
       <ol class="process-grid">

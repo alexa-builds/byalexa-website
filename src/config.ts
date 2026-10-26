@@ -1,6 +1,6 @@
 /** Edit the identity and contact information here. No social profiles are assumed. */
 export const site = {
-  name: "by Alexa",
+  name: "by Alexa.",
   person: "Alexa",
   role: "Independent Product & QA Specialist",
   email: "hello.byalexa@gmail.com",

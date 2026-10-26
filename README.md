@@ -1,4 +1,4 @@
-# by Alexa — Product quality & improvement
+# by Alexa. — Product quality & improvement
 
 A static, responsive Astro website for an independent Product & QA Specialist. Built inside the existing project, with Astro and plain CSS. No additional runtime dependencies, trackers, cookies, form subscriptions, or paid services.
 
@@ -38,7 +38,7 @@ The production output is `dist/`. The link checker uses only Python’s standard
 | Original page renders                                     | `public/images/portfolio/`                                                                   |
 | Brand SVG, favicon, Apple icon, share image               | `public/logo.svg`, `public/favicon.*`, `public/apple-touch-icon.png`, `public/images/og.png` |
 
-The temporary identity is “by Alexa”. The live wordmark reads its name from configuration. If renaming, also update the standalone logo, icon artwork, social share image, and its descriptive metadata. The custom bracket/A mark is an original SVG. The typographic monogram is intentionally a visual identity, not a portrait.
+The identity is “by Alexa.” The live wordmark reads its name from configuration. If renaming, also update the standalone logo, icon artwork, social share image, and its descriptive metadata. The custom bracket/A mark is an original SVG. The primary wordmark is **by Alexa.** The About visual maps business context to product experience and development clarity; it is not a portrait.
 
 Fonts are the free, self-hosted Instrument Serif and DM Sans families, subset to Latin WOFF files. Their SIL Open Font License notices and original font files are included under `public/fonts/`. Browsing the site makes no third-party font requests.
 
@@ -79,7 +79,9 @@ Official guides: [Astro on Netlify](https://docs.netlify.com/build/frameworks/fr
 
 ## Browser review
 
-Reviewed in installed headless Chrome at widths 320, 390, 768, 1024, and 1440 pixels. Checks cover all three content pages, loaded images and fonts, horizontal overflow, page console errors, mobile menu open/close, Escape focus return, anchor selection, reduced motion, and navigation/content without JavaScript. Screenshots were inspected, and the clipped Nike card preview and contact-text contrast were corrected. The production build and local-reference check are also run. Axe checks across the three content pages at desktop and mobile widths reported no WCAG A/AA rule violations in the automated scan.
+Reviewed in installed headless Chrome at widths 320, 390, 768, 1024, and 1440 pixels. Checks cover all three content pages, loaded images and fonts, horizontal overflow, page console errors, mobile menu open/close, Escape focus return, anchor selection, reduced motion, and navigation/content without JavaScript. The plum/lavender refinement retains the original structure and report assets, increases reading sizes, clarifies service scopes and deliverables, and adds truthful career context supplied by Alexa. Screenshots were inspected across desktop, tablet, and mobile layouts. The production build and local-reference check are also run. Axe checks across the three content pages at desktop and mobile widths reported no WCAG A/AA rule violations in the automated scan.
+
+Brand assets can be regenerated with `python3 scripts/generate-brand-assets.py`, which reads the name from configuration and the colors from CSS. This optional local authoring script uses Pillow and fontTools; neither is a project or runtime dependency.
 
 The optional dependency-free `scripts/browser-qa.mjs` connects to an already-running isolated Chrome DevTools session on port 9222. It writes review screenshots and results to `/private/tmp/byalexa-qa`; it is not part of the website or build.
 
@@ -87,4 +89,4 @@ Browser QA is Chromium-based, not a physical-device or Safari/Firefox test. Real
 
 ## Before publishing
 
-No essential business information is missing. Keep “by Alexa” or replace the temporary identity, confirm the supplied email address, and choose a free Netlify site address. A final public URL is needed for production canonical/share metadata; Netlify provides one automatically during Git deployment.
+No essential business information is missing. Keep “by Alexa.” or replace the temporary identity, confirm the supplied email address, and choose a free Netlify site address. A final public URL is needed for production canonical/share metadata; Netlify provides one automatically during Git deployment.
